@@ -5,9 +5,9 @@
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <title>Guruprasath</title>
-    <meta content="" name="descriptison">
-    <meta content="" name="keywords">
+    <title>Guruprasath J | Software Engineer - AI, Computer Vision &amp; XR</title>
+    <meta content="Guruprasath J - Software Engineer building AI, computer vision, XR and full-stack applications. Based in Chennai, India." name="description">
+    <meta content="Guruprasath J, Software Engineer, AI Engineer, Computer Vision, XR Developer, Unity, React, Full Stack, Chennai" name="keywords">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
@@ -21,31 +21,42 @@
     <link href="assets/vendor/venobox/venobox.css" rel="stylesheet">
 
     <!-- Template Main CSS File -->
-    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/style.css?v=20261207r" rel="stylesheet">
 
-    <link rel="shortcut icon" href="assets/img/boy.png">
+    <link rel="icon" type="image/jpeg" href="assets/img/background/profile.jpg">
 
    
 </head>
 
 <body>
 
+    <!-- Animated starfield behind everything -->
+    <div id="starfield" aria-hidden="true"></div>
+    <canvas id="cosmos" aria-hidden="true"></canvas>
+
     <!-- ======= Header ======= -->
     <header id="header" class="header-tops">
         <div class="container">
-            <h1><a href='/'>Guruprasath J</a></h1>
-            <h2 class="cd-headline rotate-1">I'm a passionate
+            <h1><a href="#header" class="js-goto">Guruprasath J</a></h1>
+            <h2 class="cd-headline rotate-1">Software Engineer building
                 <span class="cd-words-wrapper">
-          <b class="is-visible">Full Stack Developer</b>
-          <b>Data Analyst</b>
+          <b class="is-visible">AI &amp; Computer Vision Systems</b>
+          <b>XR &amp; VR Experiences</b>
+          <b>Full Stack Applications</b>
         </span>
             </h2>
+
+            <p class="header-meta">XR/AI Engineer at E16 AI XR Technologies &middot; Chennai, India</p>
+            <div class="header-cta">
+                <a href="#quotes" class="btn-solid js-goto">View my work</a>
+                <a href="#contact" class="btn-line js-goto">Contact me</a>
+            </div>
 
             <nav class="nav-menu d-none d-lg-block">
                 <ul>
                     <li class="active"><a href="#header">Home</a></li>
                     <li><a href="#about">About Me</a></li>
-                    <!--<li><a href="#resume">Resume</a></li>!-->
+                    <li><a href="#resume">Resume</a></li>
                     <li><a href="#quotes">Projects</a></li>
                     <li><a href="#portfolio">Certifications</a></li>
                     <!--<li><a href="#TS">Technical Stack</a></li> -->
@@ -68,34 +79,31 @@
         <!-- ======= About Me ======= -->
         <div class="about-me container">
 
-            <div class="section-title">
-                <h2>About Me</h2>
-                <p>Learn more about me</p>
+            <div class="section-title section-title--main">
+                <h2>About me</h2>
             </div>
 
             <div class="row">
                 <div class="col-lg-4" data-aos="fade-right">
-                    <img src="assets/img/background/Guru_pic.jpg" class="img-fluid" alt="">
+                    <div class="orbit"><img src="assets/img/background/profile.jpg" class="img-fluid" alt="Guruprasath J"></div>
                 </div>
                 <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-                    <h3>Full Stack Developer,Data Analyst</h3>
+                    <h3>Software Engineer &middot; AI &amp; Computer Vision &middot; XR</h3>
                     <div class="row">
-                        <div class="col-lg-6">
-                            <ul>
+                        <div class="col-12">
+                            <ul class="facts">
                                 <li><i class="icofont-rounded-right"></i> <strong>Phone:</strong> +91-7305883633</li>
                                 <li><i class="icofont-rounded-right"></i> <strong>Email:</strong> guruprasathmeet@gmail.com</li>
                                 <li><i class="icofont-rounded-right"></i> <strong>Location:</strong> Chennai, India</li>
+                                <li><i class="icofont-rounded-right"></i> <strong>Current role:</strong> XR/AI Engineer, E16 AI XR Technologies</li>
+                                <li><i class="icofont-rounded-right"></i> <strong>Degree:</strong> B.Tech IT, Anna University (CGPA 8.54)</li>
                             </ul>
                         </div>
                     </div>
-                    <p class="font-italic">Hello! I’m Guruprasath J, a passionate and driven Information Technology student at Velammal Institute of Technology. With a strong foundation in full-stack development, cloud computing, and data analytics, I am committed to leveraging technology to create innovative solutions.
-
-                        I thrive on challenges and have developed a diverse skill set that spans Java, Python, DevOps, UI/UX design, and cloud technologies like AWS and Microsoft Azure. I believe in continuous learning and staying up-to-date with the latest advancements in technology.
-                        
-                        I am actively involved in various competitions and hackathons, where I apply my skills to solve real-world problems. My achievements, including winning first prize in Binary Brains at OZMENTA '24 and securing 3rd place at Innovate2k24 Project Expo, showcase my ability to think critically and deliver impactful solutions.
-                        
-                        I am currently exploring opportunities to work in a dynamic, innovative environment where I can contribute my skills and grow as a professional.
-                    </p>
+                    <p class="lead-in">Hello! I'm Guruprasath J, a Software Engineer specializing in AI, computer vision and XR. I currently work as an XR/AI Engineer at E16 AI XR Technologies in Chennai and a 2026 B.Tech Information Technology graduate from Velammal Institute of Technology (Anna University, CGPA 8.54/10).</p>
+                    <p>I work across three areas: XR development (Unity, OpenXR, Blender), AI and computer vision (Python, OpenCV, YOLO, PyTorch, TensorFlow, MediaPipe) and full-stack engineering (React, TypeScript, Node.js, Firebase, FastAPI, Google Cloud Run). I like owning a product end to end, from research and prototype through testing and deployment.</p>
+                    <p>I joined E16 AI XR Technologies as an intern in 2025 and was converted to full time in July 2026. Since then I have built VR safety training modules for industrial clients, face-recognition attendance systems, industrial inspection and intrusion detection prototypes, an AR virtual try-on app and internal web platforms. I also built HireHelper as a Full Stack Developer Intern at Infosys Springboard (Jan&ndash;Apr 2026).</p>
+                    <p>Outside work I enjoy hackathons and teaching: I won the Naan Mudhalvan Unity Hackathon (2025), took 1st prize at Binary Brains, OZMENTA '24 and 3rd place at Innovate2k24 Project Expo, and have mentored 100+ students across MIT and other engineering colleges.</p>
                 </div>
             </div>
         </div>
@@ -129,10 +137,34 @@
                         <p>Organizations</p>
                     </div>
                 </div> -->
+                <div class="col-lg-3 col-md-6 bx-tada-hover">
+                    <div class="count-box">
+                        <i class="icofont-institution"></i>
+                        <span data-toggle="counter-up">2</span>
+                        <p>Organizations</p>
+                    </div>
+                </div>
+
                 <div class="col-lg-3 col-md-6 mt-5 mt-md-0 bx-tada-hover">
                     <div class="count-box">
+                        <i class="icofont-badge"></i>
+                        <span data-toggle="counter-up">27</span>
+                        <p>Certifications</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mt-5 mt-lg-0 bx-tada-hover">
+                    <div class="count-box">
+                        <i class="icofont-users-alt-3"></i>
+                        <span data-toggle="counter-up">100</span>
+                        <p>Students Mentored</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mt-5 mt-lg-0 bx-tada-hover">
+                    <div class="count-box">
                         <i class="icofont-document-folder"></i>
-                        <span data-toggle="counter-up">6</span>
+                        <span data-toggle="counter-up">17</span>
                         <p>Projects</p>
                     </div>
                 </div>
@@ -151,54 +183,34 @@
 
             <div class="row skills-content">
 
-                <div class="col-lg-6">
-
-                    <div class="progress">
-                        <span class="skill">HTML <i class="val">85%</i></span>
-                        <div class="progress-bar-wrap">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>
-
-                    <div class="progress">
-                        <span class="skill">CSS <i class="val">80%</i></span>
-                        <div class="progress-bar-wrap">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>
-
-                    <div class="progress">
-                        <span class="skill">JavaScript <i class="val">75%</i></span>
-                        <div class="progress-bar-wrap">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>
-
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="skill-group">XR Development</h3>
+                    <p>Unity, C#, OpenXR, XR Interaction Toolkit, Oculus SDK, PICO, Blender</p>
                 </div>
 
-                <div class="col-lg-6">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="skill-group">AI &amp; Computer Vision</h3>
+                    <p>Python, OpenCV, YOLOv8 / YOLOv11, PyTorch, TensorFlow, Scikit-learn, MediaPipe, ONNX Runtime, Librosa</p>
+                </div>
 
-                    <!--<div class="progress">
-                        <span class="skill">excel <i class="val">80%</i></span>
-                        <div class="progress-bar-wrap">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>-->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="skill-group">Generative AI</h3>
+                    <p>LLM integration (Groq API / Llama 3.3 70B), AI-driven application features</p>
+                </div>
 
-                    <div class="progress">
-                        <span class="skill">Java <i class="val">75%</i></span>
-                        <div class="progress-bar-wrap">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="skill-group">Full Stack</h3>
+                    <p>React, TypeScript, Next.js, Node.js, Express.js, FastAPI, Flask, Django, REST APIs, JWT / OTP auth, Tailwind CSS</p>
+                </div>
 
-                    <div class="progress">
-                        <span class="skill">React <i class="val">55%</i></span>
-                        <div class="progress-bar-wrap">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="skill-group">Data &amp; Databases</h3>
+                    <p>SQL, pandas, NumPy, Power BI, Apache Airflow, MongoDB, PostgreSQL, Firebase / Firestore</p>
+                </div>
 
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="skill-group">Cloud &amp; Tools</h3>
+                    <p>AWS, Microsoft Azure, Google Cloud Run, Cloudflare Workers, Docker, Vercel, Render, Git, Figma</p>
                 </div>
 
             </div>
@@ -216,43 +228,43 @@
             <div class="row">
                 <div class="col-lg-3 col-md-4">
                     <div class="icon-box">
-                        <i class="icofont-bulb-alt" style="color: #ffbb2c;"></i>
+                        <i class="icofont-bulb-alt"></i>
                         <h3>PWA</h3>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
                     <div class="icon-box">
-                        <i class="ri-bar-chart-box-line" style="color: #5578ff;"></i>
+                        <i class="ri-bar-chart-box-line"></i>
                         <h3>Design</h3>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
                     <div class="icon-box">
-                        <i class="icofont-web" style="color: #e80368;"></i>
+                        <i class="icofont-web"></i>
                         <h3>Web</h3>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-4 mt-4 mt-lg-0">
                     <div class="icon-box">
-                        <i class="icofont-ui-camera" style="color: #e361ff;"></i>
+                        <i class="icofont-ui-camera"></i>
                         <h3>Photography</h3>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-4 mt-4">
                     <div class="icon-box">
-                        <i class="icofont-airplane" style="color: #ffa76e;"></i>
+                        <i class="icofont-airplane"></i>
                         <h3>Travelling</h3>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-4 mt-4">
                     <div class="icon-box">
-                        <i class="icofont-cricket" style="color: #4caf50;"></i>
+                        <svg class="icon-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M21.6 3.2l7.2 7.2-12.9 12.9-4.6.9.9-4.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.2 22.2l-7.6 7.6-2.4-2.4 7.6-7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="25" cy="25" r="3.2" fill="currentColor"/></svg>
                         <h3>Cricket</h3>
                     </div>
                 </div>    
                 <div class="col-lg-3 col-md-4 mt-4">
                     <div class="icon-box">
-                        <i class="icofont-music-notes" style="color: #11dbcf;"></i>
+                        <i class="icofont-music-notes"></i>
                         <h3>Music</h3>
                     </div>
                 </div>
@@ -348,89 +360,86 @@
     <section id="resume" class="resume">
         <div class="container">
 
-            <div class="section-title">
+            <div class="section-title section-title--main">
                 <h2>Resume</h2>
-                <p>Check My Resume</p>
             </div>
 
             <div class="row">
                 <div class="col-lg-6">
                     <h3 class="resume-title">Summary</h3>
                     <div class="resume-item pb-0">
-                        <!-- <h4>Capgemini India</h4> -->
-                        <p>
-                            <em>
-                Front End developer with major interests in JavaScript / TypeScript, CSS, HTML and Web Development. 
-                Always curious and excited to learn and evolve. Changing the world, one industry at a time.
-              </em>
-                        </p>
-                        <p>
-                            <ul>
-                                <li>Hyderabad, India</li>
-                                <li>saugupta@yahoo.com</li>
-                            </ul>
-                        </p>
+                        <h4>Guruprasath J</h4>
+                        <p><em>Software Engineer (AI, Computer Vision &amp; XR) and 2026 B.Tech IT graduate, building production AI, computer-vision, XR and full-stack applications from prototype to deployment.</em></p>
+                        <ul>
+                            <li>Chennai, India</li>
+                            <li>guruprasathmeet@gmail.com</li>
+                            <li>Languages: Tamil, English, Telugu (speaking), Japanese (learning)</li>
+                        </ul>
                     </div>
 
                     <h3 class="resume-title">Education</h3>
                     <div class="resume-item">
-                        <h4>Bachelor of Engineering</h4>
-                        <h5>2014 - 2018</h5>
-                        <p><em>Shri Shankaracharya Group of Instituitions, Bhilai, Chattisgarh, India</em></p>
-                        <p>I have completed my BE in Computer Science with an aggregate of 79.01%</p>
+                        <h4>B.Tech Information Technology</h4>
+                        <h5>2022 - 2026</h5>
+                        <p><em>Velammal Institute of Technology - Anna University, Chennai</em></p>
+                        <p>CGPA: 8.54 / 10</p>
                     </div>
                     <div class="resume-item">
-                        <h4>High School - ISC</h4>
-                        <h5>2013 - 2014</h5>
-                        <p><em>Salem English School, Raipur, Chattisgarh, India</em></p>
-                        <p>I have completed my High School with an aggregate of 82%</p>
+                        <h4>Higher Secondary (HSC)</h4>
+                        <h5>2021 - 2022</h5>
+                        <p><em>AngelsBabyland Matriculation Higher Secondary School, Chennai</em></p>
+                        <p>75%</p>
                     </div>
                     <div class="resume-item">
-                        <h4>Secondary School - ICSE</h4>
-                        <h5>2011 - 2012</h5>
-                        <p><em>Salem English School, Raipur, Chattisgarh, India</em></p>
-                        <p>I have completed my Secondary School with an aggregate of 82%</p>
+                        <h4>Secondary School (SSLC)</h4>
+                        <h5>2019 - 2020</h5>
+                        <p><em>St. Moses Matriculation School, Chennai</em></p>
+                        <p>86%</p>
+                    </div>
+
+                    <h3 class="resume-title">Achievements</h3>
+                    <div class="resume-item">
+                        <ul>
+                            <li>Winner - Naan Mudhalvan Unity Hackathon (2025)</li>
+                            <li>1st Prize - Binary Brains, OZMENTA '24 (2024)</li>
+                            <li>3rd Place among 100+ projects - Innovate2k24 Project Expo (2024)</li>
+                            <li>Paper presentations at ICSL-DSGA 2026 (Sunway University) and XIRD International Conference (2026)</li>
+                            <li>Delivered 5+ technical workshops, mentoring 100+ students across MIT and 3+ engineering colleges</li>
+                        </ul>
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <h3 class="resume-title">Professional Experience</h3>
                     <div class="resume-item">
-                        <h4>Software Development Engineer - Tide</h4>
-                        <h5>August 2020 - Present</h5>
-                        <p><em>Hyderabad, India </em></p>
-                        <p>
-                            <ul>
-                                <li>Development tasks on Angular and RxJS</li>
-                                <li>Contributing in creating the Tide Web App which is customer facing app.</li>
-                                <li>Migrating the Tide Web App from Angular JS to Angular 10</li>
-                            </ul>
-                        </p>
+                        <h4>XR/AI Engineer - Full Time</h4>
+                        <h5>Jul 2026 - Present</h5>
+                        <p><em>E16 AI XR Technologies, Chennai</em></p>
+                        <ul>
+                            <li>Converted from internship to full time based on performance; independently own projects across XR, AI/ML and full-stack development.</li>
+                            <li>Built 7 VR safety training modules for an industrial client in Unity for PICO headsets, with animations, VFX/SFX, 5-language narration with runtime switching and custom Unity Editor tools.</li>
+                            <li>Built computer-vision systems: face-recognition attendance with liveness check on Google Cloud Run, YOLO-based intrusion detection and industrial inspection prototypes.</li>
+                            <li>Built and maintain an employee attendance and HR portal, and a Unity license/authorization system with a React admin panel.</li>
+                        </ul>
                     </div>
                     <div class="resume-item">
-                        <h4>Senior Software Engineer - Capgemini</h4>
-                        <h5>July 2019 - July 2020</h5>
-                        <p><em>Hyderabad, India </em></p>
-                        <p>
-                            <ul>
-                                <li>Development tasks on Angular and GuideWire (HTML, JavaScript, CSS, Java, Gosu language).</li>
-                                <li>Contributing to SmartComm Team of GuideWire PolicyCenter.</li>
-                                <li>Developing a Portal for Hawaii based Insurance Company.</li>
-                                <li>Contributing in all phases of SDLC in project.</li>
-                                <li>Migrating the Portal from Angular to React JS</li>
-                            </ul>
-                        </p>
+                        <h4>Full Stack Developer Intern</h4>
+                        <h5>Jan 2026 - Apr 2026</h5>
+                        <p><em>Infosys Springboard, Remote</em></p>
+                        <ul>
+                            <li>Developed HireHelper (React 18, Node.js, Express.js, MongoDB) with 15+ REST API endpoints and a 95%+ API success rate in integration testing.</li>
+                            <li>Implemented JWT + bcrypt + OTP authentication for 100+ concurrent test users, with Nodemailer notifications.</li>
+                            <li>Built a Multer upload pipeline with WebP optimization, cutting image storage by 70%.</li>
+                        </ul>
                     </div>
                     <div class="resume-item">
-                        <h4>Software Engineer - Capgemini</h4>
-                        <h5>June 2018 - June 2019</h5>
-                        <p><em>Hyderabad, India</em></p>
-                        <p>
-                            <ul>
-                                <li>Development tasks on Angular and GuideWire (HTML, JavaScript, CSS, Java, Gosu language).</li>
-                                <li>Developing a portal for Hawaii based Insurance Company.</li>
-                                <li>Contributing in all phases of SDLC in project.</li>
-                            </ul>
-                        </p>
+                        <h4>XR Engineer Intern</h4>
+                        <h5>Aug 2025 - Oct 2025</h5>
+                        <p><em>E16 AI XR Technologies, Chennai</em></p>
+                        <ul>
+                            <li>Built TryOn AR, a virtual try-on app: a real-time MediaPipe Face Mesh pipeline (468 landmarks) for Android, under 100ms latency at 30+ FPS.</li>
+                            <li>Trained PuberVoice, a TensorFlow voice classifier, to 91% accuracy on 1,000+ audio samples using 20+ MFCC features.</li>
+                            <li>Developed 10+ interactive Unity/OpenXR scenes at 72 FPS and cut asset load times by 30%.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -443,118 +452,189 @@
  <section id="quotes" class="quotes">
     <div class="container">
 
-        <div class="section-title">
+        <div class="section-title section-title--main">
             <h2>Projects</h2>
-            <p>Check out my projects</p>
         </div>
 
         <div class="row">
 
-            <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
+            <div class="col-12"><h3 class="group-title">Professional Work - E16 AI XR Technologies</h3></div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
                 <div class="icon-box">
-                    <a href="" target="_blank" title="Want to know him more? Click Now!">
-                        <div><img src="assets/img/projects/WhatsApp Image 2024-11-15 at 16.05.57_20a5eec0.jpg" class="author-img-quotes"></div>
-                        <h4><span>BookNest</span></h4>
-                    </a>
-                    <p><i>An online book e-commerce platform designed for reselling books. Showcased at Innovate2k24 Project Expo, where it won 3rd place.</i></p>
+                    <div class="icon"><i class="bx bx-glasses"></i></div>
+                    <h4><span>VR Safety Training Modules</span></h4>
+                    <p>Seven VR safety training modules for an industrial client (gas cutting, welding, punching, drilling, mobile crane and more), with animations, VFX/SFX, a main dashboard and 5-language narration switchable at runtime.</p>
+                    <p class="stack">Unity &middot; C# &middot; PICO &middot; Blender</p>
                 </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
                 <div class="icon-box">
-                    <a href="" target="_blank" title="Want to know more about this project? Click Now!">
-                        <div><img src="assets/img/projects/student-management.jpg" class="author-img-quotes"></div>
+                    <div class="icon"><i class="bx bx-face"></i></div>
+                    <h4><span>Face Attendance System</span></h4>
+                    <p>Face recognition with a liveness check, deployed on Google Cloud Run, plus a kiosk web app with device pairing that feeds attendance into the company portal.</p>
+                    <p class="stack">Python &middot; FastAPI &middot; OpenCV &middot; Google Cloud Run &middot; React</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-id-card"></i></div>
+                    <h4><span>Employee Attendance Portal</span></h4>
+                    <p>Attendance, leave, timesheets, HR portal, notices and reports with role-based access, passkey device lock with Google Sign-In and automated backups. Built and maintained end to end.</p>
+                    <p class="stack">React &middot; TypeScript &middot; Firebase &middot; Cloudflare Workers</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-key"></i></div>
+                    <h4><span>Unity License &amp; Authorization System</span></h4>
+                    <p>Device-locked licensing for Unity apps with offline validation and tamper-resistant authorization, plus a React admin panel for issuing license codes and tracking activations.</p>
+                    <p class="stack">Unity &middot; React &middot; Firebase</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-search-alt"></i></div>
+                    <h4><span>Inspectra - Industrial Inspection</span></h4>
+                    <p>Industrial visual inspection prototype that detects defects with YOLOv8, with a web console for reviewing results.</p>
+                    <p class="stack">Python &middot; YOLOv8 &middot; PyTorch &middot; Next.js</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-shield-quarter"></i></div>
+                    <h4><span>Human Intrusion Detection</span></h4>
+                    <p>Detects a person crossing a marked restricted area in a camera feed and triggers an Arduino Uno alert.</p>
+                    <p class="stack">YOLOv11 &middot; Python &middot; Flask &middot; Arduino</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-ruler"></i></div>
+                    <h4><span>OpenCV Dimension Measurement</span></h4>
+                    <p>Measures object dimensions from camera images using camera and stereo calibration, edge detection and automatic ruler-based scaling, with accuracy evaluation.</p>
+                    <p class="stack">Python &middot; OpenCV &middot; Flask</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-microphone"></i></div>
+                    <h4><span>PuberVoice - Voice Classifier</span></h4>
+                    <p>Voice-based classification model trained on 1,000+ audio samples with 20+ MFCC features, reaching 91% accuracy.</p>
+                    <p class="stack">Python &middot; TensorFlow &middot; Librosa</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-palette"></i></div>
+                    <h4><span>TryOn AR - Virtual Try-On</span></h4>
+                    <p>Real-time cosmetics try-on using MediaPipe Face Mesh landmark tracking, with Firebase Auth and an Android WebView bridge for on-device rendering.</p>
+                    <p class="stack">MediaPipe &middot; JavaScript &middot; Firebase &middot; Android</p>
+                </div>
+            </div>
+
+            <div class="col-12"><h3 class="group-title">Internship - Infosys Springboard</h3></div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-briefcase"></i></div>
+                    <h4><span>HireHelper</span></h4>
+                    <p>Full-stack task and hiring platform built during my Full Stack Developer internship: 15+ REST APIs, JWT + OTP authentication, file uploads with WebP optimization and email notifications.</p>
+                    <p class="stack">React 18 &middot; Node.js &middot; Express.js &middot; MongoDB</p>
+                </div>
+            </div>
+
+            <div class="col-12"><h3 class="group-title">Personal &amp; Academic Projects</h3></div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box icon-box--featured">
+                    <span class="feature-tag"><i class="bx bxs-star" aria-hidden="true"></i> Final Year Project</span>
+                    <div class="icon"><i class="bx bx-brain"></i></div>
+                    <h4><span>Aura LMS</span></h4>
+                    <p>AI-powered adaptive learning platform: quizzes driven by Bayesian Knowledge Tracing, an LLM chatbot (Llama 3.3 70B via Groq), browser proctoring with eye tracking, and teacher dashboards with live analytics.</p>
+                    <p class="stack">React 18 &middot; Node.js &middot; MongoDB &middot; Groq API &middot; Tailwind &middot; Vercel</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div><img src="assets/img/projects/WhatsApp Image 2024-11-15 at 16.05.57_20a5eec0.jpg" class="author-img-quotes" alt="BookNest"></div>
+                    <h4><span>BookNest</span></h4>
+                    <p>Book resale e-commerce platform with 20+ reusable React components and integrations for payments, listings and recommendations. 3rd place among 100+ projects at Innovate2k24 Project Expo.</p>
+                    <p class="stack">React &middot; Node.js &middot; Express.js &middot; MongoDB</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-donate-blood"></i></div>
+                    <h4><span>BloodBridge</span></h4>
+                    <p>Cloud-based donor management system connecting donors, hospitals and patients, with schemas managing 1,000+ records for real-time blood availability tracking.</p>
+                    <p class="stack">AWS &middot; SQL &middot; Relational database design</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-user-check"></i></div>
                         <h4><span>Student Management System</span></h4>
-                    </a>
-                    <p><i>A smart education platform that simplifies managing student data, attendance, and performance. Designed to improve administrative efficiency and data accuracy.</i></p>
+                    <p>A smart education platform that simplifies managing student data, attendance, and performance. Designed to improve administrative efficiency and data accuracy.</p>
                 </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
                 <div class="icon-box">
-                    <a href="" target="_blank" title="Want to know more about this project? Click Now!">
-                        <div><img src="assets/img/projects/bloodbridge.jpg" class="author-img-quotes"></div>
-                        <h4><span>BloodBridge</span> <span class="badge badge-warning ms-2">Under Development</span></h4>
-                    </a>
-                    <p><i>A cloud-powered platform leveraging AWS to optimize blood resource management and streamline donor-recipient connections efficiently.</i></p>
+                    <div><img src="assets/img/projects/WhatsApp Image 2024-11-15 at 16.17.23_717655a6.jpg" class="author-img-quotes" alt="Project screenshot"></div>
+                        <h4><span>Learning Path Dashboard for Enhancing Skills</span> <span class="badge stage stage--poc" title="Proof of Concept">PoC</span></h4>
+                    <p>Developed for SMART INDIA HACKATHON 2024. It creates a personalized learning experience with a dashboard that tracks progress, suggests steps, integrates interactive tools, and provides curated resources.</p>
                 </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0">
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
                 <div class="icon-box">
-                    <a href="" target="_blank" title="Want to know her more? Click Now!">
-                        <div><img src="assets/img/projects/WhatsApp Image 2024-11-15 at 16.17.23_717655a6.jpg" class="author-img-quotes"></div>
-                        <h4><span>Learning Path Dashboard for Enhancing Skills</span> <span class="badge badge-warning ms-2">Under Development</span></h4>
-                    </a>
-                    <p><i>Developed for SMART INDIA HACKATHON 2024. It creates a personalized learning experience with a dashboard that tracks progress, suggests steps, integrates interactive tools, and provides curated resources.</i></p>
+                    <div><img src="assets/img/projects/WhatsApp Image 2024-11-15 at 16.12.54_f024aba1.jpg" class="author-img-quotes" alt="Project screenshot"></div>
+                        <h4><span>Dish Decoder</span> <span class="badge stage stage--prototype">Prototype</span></h4>
+                    <p>A mobile app providing personalized recipe recommendations based on dietary preferences and available ingredients. Includes meal planning, shopping lists, nutritional information, and user feedback features.</p>
                 </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0">
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
                 <div class="icon-box">
-                    <a href="" target="_blank" title="Want to know him more? Click Now!">
-                        <div><img src="assets/img/projects/WhatsApp Image 2024-11-15 at 16.12.54_f024aba1.jpg" class="author-img-quotes"></div>
-                        <h4><span>Dish Decoder</span> <span class="badge badge-warning ms-2">Under Development</span></h4>
-                    </a>
-                    <p><i>A mobile app providing personalized recipe recommendations based on dietary preferences and available ingredients. Includes meal planning, shopping lists, nutritional information, and user feedback features.</i></p>
-                </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4">
-                <div class="icon-box">
-                    <a href="" target="_blank" title="Want to know him more? Click Now!">
-                        <div><img src="assets/img/projects/WhatsApp Image 2024-11-15 at 16.13.45_6ce9158f.jpg" class="author-img-quotes"></div>
-                        <h4><span>Smart Classroom Management System Using IoT</span> <span class="badge badge-warning ms-2">Under Development</span></h4>
-                    </a>
-                    <p><i>Aimed at automating attendance, monitoring engagement, optimizing classroom conditions, and enhancing communication. Targeting applications in K-12, higher education, e-learning, and corporate training.</i></p>
+                    <div><img src="assets/img/projects/WhatsApp Image 2024-11-15 at 16.13.45_6ce9158f.jpg" class="author-img-quotes" alt="Project screenshot"></div>
+                        <h4><span>Smart Classroom Management System Using IoT</span> <span class="badge stage stage--poc" title="Proof of Concept">PoC</span></h4>
+                    <p>Aimed at automating attendance, monitoring engagement, optimizing classroom conditions, and enhancing communication. Targeting applications in K-12, higher education, e-learning, and corporate training.</p>
                 </div>
             </div>
 
         </div>
     </div>
 </section>
-
-
-
-
-                <!--<div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4">
-                    <a href="https://en.wikipedia.org/wiki/Herman_Melville" target="_blank" title="Want to know him more? Click Now!" />
-                    <div class="icon-box">
-                        <div><img src="./assets/img/authors/herman-melville.jpg" class="author-img-quotes"></div>
-                        <h4><a href="">Project 5</a></h4>
-                        <p><i>desc</i></p>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4">
-                    <a href="https://en.wikipedia.org/wiki/Steve_Jobs" target="_blank" title="Want to know him more? Click Now!" />
-                    <div class="icon-box">
-                        <div><img src="./assets/img/authors/steve-jobs.jpg" class="author-img-quotes"></div>
-                        <h4><a href="">project</a></h4>
-                        <p><i>desc</i></p>
-                    </div> -->
-                </div>
-            </div>
-        </div>
-    </section>
     <!-- End Quotes Section -->
 
     <!-- ======= Portfolio Section ======= -->
     <section id="portfolio" class="portfolio">
         <div class="container">
 
-            <div class="section-title">
-                <h2>Check out My Certifications!</h2>
+            <div class="section-title section-title--main">
+                <h2>Certifications</h2>
             </div>
 
             <div class="row">
                 <div class="col-lg-12 d-flex justify-content-center">
                     <ul id="portfolio-flters">
                         <li data-filter="*" class="filter-active">All</li>
-                        <li data-filter=".filter-htmlcss">Achivements</li>
+                        <li data-filter=".filter-htmlcss">Achievements</li>
                         <li data-filter=".filter-js">Web Development</li>
-                        <li data-filter=".filter-dsAlgo">cloud</li>
-                        <li data-filter=".filter-books">others</li>
+                        <li data-filter=".filter-dsAlgo">Cloud</li>
+                        <li data-filter=".filter-books">Others</li>
                         <!--<li data-filter=".filter-youtube">Youtube & Blog</li>
                         <li data-filter=".filter-interview">Interview Experience</li> -->
                     </ul>
@@ -563,6 +643,91 @@
 
             <div class="row portfolio-container">
                 <!-- All Links -->
+                <!-- New certificates (from LinkedIn, Dec 2026) -->
+                <div class="col-lg-4 col-md-6 portfolio-item filter-htmlcss">
+                    <div class="portfolio-wrap">
+                        <img src="assets/img/certificates/icsl-dsga-2026.jpg" class="img-fluid" alt="Certificate of Presentation - ICSL-DSGA 2026">
+                        <div class="portfolio-info">
+                            <h4>Certificate of Presentation - ICSL-DSGA 2026</h4>
+                            <p>Sunway University · Aug 2026</p>
+                            <div class="portfolio-links">
+                                <a href="assets/img/certificates/icsl-dsga-2026.jpg" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Certificate%20of%20Presentation%20-%20ICSL-DSGA%202026%20-%20Guruprasath%20J%3A%20https%3A//guruprasath777.github.io/Guruprasath_portfolio/assets/img/certificates/icsl-dsga-2026.jpg" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-htmlcss">
+                    <div class="portfolio-wrap">
+                        <img src="assets/img/certificates/xird-paper-presentation.jpg" class="img-fluid" alt="Paper Presentation - Intl. Conference on Modern Trends in Engineering, Science, Management &amp; Technology">
+                        <div class="portfolio-info">
+                            <h4>Paper Presentation - Intl. Conference on Modern Trends in Engineering, Science, Management &amp; Technology</h4>
+                            <p>XIRD · Mar 2026</p>
+                            <div class="portfolio-links">
+                                <a href="assets/img/certificates/xird-paper-presentation.jpg" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Paper%20Presentation%20-%20Intl.%20Conference%20on%20Modern%20Trends%20in%20Engineering%2C%20Science%2C%20Management%20%26%20Technology%20-%20Guruprasath%20J%3A%20https%3A//guruprasath777.github.io/Guruprasath_portfolio/assets/img/certificates/xird-paper-presentation.jpg" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-htmlcss">
+                    <div class="portfolio-wrap">
+                        <img src="assets/img/certificates/tnskill-hackathon-finalist.jpg" class="img-fluid" alt="Hackathon Finalist">
+                        <div class="portfolio-info">
+                            <h4>Hackathon Finalist</h4>
+                            <p>TNSkill Corporation · May 2025</p>
+                            <div class="portfolio-links">
+                                <a href="assets/img/certificates/tnskill-hackathon-finalist.jpg" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Hackathon%20Finalist%20-%20Guruprasath%20J%3A%20https%3A//guruprasath777.github.io/Guruprasath_portfolio/assets/img/certificates/tnskill-hackathon-finalist.jpg" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-books">
+                    <div class="portfolio-wrap">
+                        <img src="assets/img/certificates/skillrack-java-very-easy-50.jpg" class="img-fluid" alt="JAVA VERY EASY 50">
+                        <div class="portfolio-info">
+                            <h4>JAVA VERY EASY 50</h4>
+                            <p>SkillRack · May 2025</p>
+                            <div class="portfolio-links">
+                                <a href="https://www.skillrack.com/cert/566526/HMW" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=JAVA%20VERY%20EASY%2050%20-%20Guruprasath%20J%3A%20https%3A//www.skillrack.com/cert/566526/HMW" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-books">
+                    <div class="portfolio-wrap">
+                        <img src="assets/img/certificates/tnskill-unity.jpg" class="img-fluid" alt="Unity">
+                        <div class="portfolio-info">
+                            <h4>Unity</h4>
+                            <p>TNSkill Corporation · Apr 2025</p>
+                            <div class="portfolio-links">
+                                <a href="assets/img/certificates/tnskill-unity.jpg" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Unity%20-%20Guruprasath%20J%3A%20https%3A//guruprasath777.github.io/Guruprasath_portfolio/assets/img/certificates/tnskill-unity.jpg" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 portfolio-item filter-books">
+                    <div class="portfolio-wrap">
+                        <img src="assets/img/certificates/isro-hackathon.jpg" class="img-fluid" alt="ISRO Hackathon Participation">
+                        <div class="portfolio-info">
+                            <h4>ISRO Hackathon Participation</h4>
+                            <p>Indian Space Research Organisation (ISRO)</p>
+                            <div class="portfolio-links">
+                                <a href="assets/img/certificates/isro-hackathon.jpg" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=ISRO%20Hackathon%20Participation%20-%20Guruprasath%20J%3A%20https%3A//guruprasath777.github.io/Guruprasath_portfolio/assets/img/certificates/isro-hackathon.jpg" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
 
                 <div class="col-lg-4 col-md-6 portfolio-item filter-htmlcss">
                     <div class="portfolio-wrap">
@@ -571,10 +736,8 @@
                             <h4>Innovate2k24 Project Expo - 3rd Place</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/1871d4N1482vhWmvlNcPz7SP-XoS4nuTz" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/drive/folders/1871d4N1482vhWmvlNcPz7SP-XoS4nuTz" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Innovate2k24%20Project%20Expo%20-%203rd%20Place%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/drive/folders/1871d4N1482vhWmvlNcPz7SP-XoS4nuTz" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -587,10 +750,8 @@
                             <h4>Binary Brains 1st Prize</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/18-rFwa9SKowfj-hNCm6Y78f3f1p-6RvD" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/drive/folders/18-rFwa9SKowfj-hNCm6Y78f3f1p-6RvD" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Binary%20Brains%201st%20Prize%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/drive/folders/18-rFwa9SKowfj-hNCm6Y78f3f1p-6RvD" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -605,10 +766,8 @@
                             <h4>Data DNA Certificate of Merit</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/18IDZODvQmZvffs_fFy-661CyturFOxFZ" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/drive/folders/18IDZODvQmZvffs_fFy-661CyturFOxFZ" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Data%20DNA%20Certificate%20of%20Merit%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/drive/folders/18IDZODvQmZvffs_fFy-661CyturFOxFZ" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -621,10 +780,8 @@
                             <h4>Microsoft Azure Computing AZ-900 - Cloud Fundamentals</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18e0ofheSCiTx3XYcjqS-uZcBaNjAd8K4/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/18e0ofheSCiTx3XYcjqS-uZcBaNjAd8K4/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Microsoft%20Azure%20Computing%20AZ-900%20-%20Cloud%20Fundamentals%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/18e0ofheSCiTx3XYcjqS-uZcBaNjAd8K4/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -637,10 +794,8 @@
                             <h4>Great Learning Java Certification</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/18RRZJbkcrdHXG7PxRe4sLd3dd2WlkJ4H" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/drive/folders/18RRZJbkcrdHXG7PxRe4sLd3dd2WlkJ4H" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Great%20Learning%20Java%20Certification%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/drive/folders/18RRZJbkcrdHXG7PxRe4sLd3dd2WlkJ4H" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -653,10 +808,8 @@
                             <h4>HTML, CSS, & JavaScript - Certification Course</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18ezZ95C36R3Ebl0lktNk6Y_-sAOnTzoa/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/18ezZ95C36R3Ebl0lktNk6Y_-sAOnTzoa/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=HTML%2C%20CSS%2C%20%26%20JavaScript%20-%20Certification%20Course%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/18ezZ95C36R3Ebl0lktNk6Y_-sAOnTzoa/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -669,10 +822,8 @@
                             <h4>React Bootcamp</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/1_8WEzy7S8oZ2TQLSaCeUeEnbpQ1P00Gf/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/1_8WEzy7S8oZ2TQLSaCeUeEnbpQ1P00Gf/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=React%20Bootcamp%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/1_8WEzy7S8oZ2TQLSaCeUeEnbpQ1P00Gf/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -686,10 +837,8 @@
                             <h4>Mastering React Crash Course by PROPER DOT INSTITUTE</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18TXDLvlvQeeGQW5yeuvsIaCaH8yLjTAN/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/18TXDLvlvQeeGQW5yeuvsIaCaH8yLjTAN/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Mastering%20React%20Crash%20Course%20by%20PROPER%20DOT%20INSTITUTE%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/18TXDLvlvQeeGQW5yeuvsIaCaH8yLjTAN/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -702,10 +851,8 @@
                             <h4>RBI Nationwide Online Quiz 2024 - Certificate of Participation</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18fW1jNEbcCeJ9lidGWp2J-IcQgFhcx3R/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/18fW1jNEbcCeJ9lidGWp2J-IcQgFhcx3R/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=RBI%20Nationwide%20Online%20Quiz%202024%20-%20Certificate%20of%20Participation%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/18fW1jNEbcCeJ9lidGWp2J-IcQgFhcx3R/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -720,10 +867,8 @@
                             <h4>IBM Journey to Cloud - Envisioning Your Solution Certification</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18i2LhwBeI7_47-EHD4AgMHVtxtHcA8Yj/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/18i2LhwBeI7_47-EHD4AgMHVtxtHcA8Yj/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=IBM%20Journey%20to%20Cloud%20-%20Envisioning%20Your%20Solution%20Certification%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/18i2LhwBeI7_47-EHD4AgMHVtxtHcA8Yj/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -736,9 +881,8 @@
                             <h4>AWS Academy Cloud Foundations</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18yBQMP-EFYtZ9D5dfrXxeujH8Lsigd3V/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i></a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/18yBQMP-EFYtZ9D5dfrXxeujH8Lsigd3V/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=AWS%20Academy%20Cloud%20Foundations%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/18yBQMP-EFYtZ9D5dfrXxeujH8Lsigd3V/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -751,9 +895,8 @@
                             <h4>Fundamentals of DevOps On AWS</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/1_4MaSiqTMtgxeTGf5OAffrGgweuiUAYl/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i></a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/1_4MaSiqTMtgxeTGf5OAffrGgweuiUAYl/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Fundamentals%20of%20DevOps%20On%20AWS%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/1_4MaSiqTMtgxeTGf5OAffrGgweuiUAYl/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -766,9 +909,8 @@
                             <h4>Google-Introduction to Generative AI Certification</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://www.cloudskillsboost.google/public_profiles/e2c3e830-e282-4e1e-a7de-6705b909792c/badges/8208434?utm_medium=social&utm_so" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i></a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://www.cloudskillsboost.google/public_profiles/e2c3e830-e282-4e1e-a7de-6705b909792c/badges/8208434?utm_medium=social&utm_so" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Google-Introduction%20to%20Generative%20AI%20Certification%20-%20Guruprasath%20J%3A%20https%3A//www.cloudskillsboost.google/public_profiles/e2c3e830-e282-4e1e-a7de-6705b909792c/badges/8208434%3Futm_medium%3Dsocial%26utm_so" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -781,9 +923,8 @@
                             <h4>Generative AI with Python</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://www.cloudskillsboost.google/public_profiles/e2c3e830-e282-4e1e-a7de-6705b909792c/badges/8208434?utm_medium=social&utm_so" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i></a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://www.cloudskillsboost.google/public_profiles/e2c3e830-e282-4e1e-a7de-6705b909792c/badges/8208434?utm_medium=social&utm_so" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Generative%20AI%20with%20Python%20-%20Guruprasath%20J%3A%20https%3A//www.cloudskillsboost.google/public_profiles/e2c3e830-e282-4e1e-a7de-6705b909792c/badges/8208434%3Futm_medium%3Dsocial%26utm_so" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -796,9 +937,8 @@
                             <h4>Industrial visit - Sansbound Solutions</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/1I06LCe5pbr_9rcfrCzrcLxiUmq-H3oge/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i></a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/1I06LCe5pbr_9rcfrCzrcLxiUmq-H3oge/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Industrial%20visit%20-%20Sansbound%20Solutions%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/1I06LCe5pbr_9rcfrCzrcLxiUmq-H3oge/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -811,9 +951,8 @@
                             <h4>Certificate of Appreciation for organizing Brain Battle 25</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/1I4n_Na24AJdODHR52zilBDfz-zx1RI66/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i></a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/1I4n_Na24AJdODHR52zilBDfz-zx1RI66/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Certificate%20of%20Appreciation%20for%20organizing%20Brain%20Battle%2025%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/1I4n_Na24AJdODHR52zilBDfz-zx1RI66/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -826,9 +965,8 @@
                             <h4>Introduction to Adobe XD</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/1_3J8ApI1V2tq9vjsEXf8dDY_ipe5Ftx7/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i></a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/1_3J8ApI1V2tq9vjsEXf8dDY_ipe5Ftx7/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Introduction%20to%20Adobe%20XD%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/1_3J8ApI1V2tq9vjsEXf8dDY_ipe5Ftx7/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -843,10 +981,8 @@
                             <h4>Data DNA Certication of Achievement</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/18IDZODvQmZvffs_fFy-661CyturFOxFZ" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/drive/folders/18IDZODvQmZvffs_fFy-661CyturFOxFZ" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Data%20DNA%20Certication%20of%20Achievement%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/drive/folders/18IDZODvQmZvffs_fFy-661CyturFOxFZ" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -859,10 +995,8 @@
                             <h4>CICADA 3301 -SRM TECHNOZARRE'24</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/18nafdcszCocnX6UMU42CvmRW2sBsK0Ah" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/drive/folders/18nafdcszCocnX6UMU42CvmRW2sBsK0Ah" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=CICADA%203301%20-SRM%20TECHNOZARRE%2724%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/drive/folders/18nafdcszCocnX6UMU42CvmRW2sBsK0Ah" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -875,10 +1009,8 @@
                             <h4>Data Analytics</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/1_Atg_VamKlgFz3eqdwEQiJ8y6SVTNov9/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/1_Atg_VamKlgFz3eqdwEQiJ8y6SVTNov9/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=Data%20Analytics%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/1_Atg_VamKlgFz3eqdwEQiJ8y6SVTNov9/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -892,10 +1024,8 @@
                             <h4>OZMENTA'24 PARTICIPATION</h4>
                             <p></p>
                             <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18WRqZsoOlPtqJhb2NuvJv5zt3LcGNrPQ/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
+                                <a href="https://drive.google.com/file/d/18WRqZsoOlPtqJhb2NuvJv5zt3LcGNrPQ/view?usp=drivesdk" title="Open certificate" target="_blank" rel="noopener"><i class="bx bx-copy bx-tada-hover"></i></a>
+                                <a href="https://wa.me/?text=OZMENTA%2724%20PARTICIPATION%20-%20Guruprasath%20J%3A%20https%3A//drive.google.com/file/d/18WRqZsoOlPtqJhb2NuvJv5zt3LcGNrPQ/view%3Fusp%3Ddrivesdk" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="bx bxl-whatsapp bx-tada-hover"></i></a>
                             </div>
                         </div>
                     </div>
@@ -910,7 +1040,7 @@
                             <h4>The Modern JavaScript Tutorial</h4>
                             <p>want to start your journey?</p>
                             <div class="portfolio-links">
-                                <a href="https://javascript.info/" title="Open in New tab" target="_blank"><i class="bx bxs-download bx-tada-hover"></i>
+                                <a href="https://javascript.info/" title="Open certificate" target="_blank" rel="noopener"><i class="bx bxs-download bx-tada-hover"></i>
                 </a>
                                 <a onclick="copyToClipboard(12)" id="myAnchor12" title="https://javascript.info/"><i class="bx bx-link bx-tada-hover" title="Copy this Link"></i>
                 </a>
@@ -1086,257 +1216,12 @@
     </section>
     <!-- End Portfolio Section -->
 
-    <!--Technical Stack-->
-    <section id="TS" class="TS">
-        <div class="container">
-
-            <div class="row portfolio-container">
-                <!-- All Links -->
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-htmlcss">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/innovate 2k24.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Innovate2k24 Project Expo - 3rd Place</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/1871d4N1482vhWmvlNcPz7SP-XoS4nuTz" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-htmlcss">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/binary brains 3.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Binary Brains 1st Prize</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/18-rFwa9SKowfj-hNCm6Y78f3f1p-6RvD" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- End of All Links -->
-
-                <!-- JS Links Start -->
-                <div class="col-lg-4 col-md-6 portfolio-item filter-books">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/1710697625574.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Data DNA Certificate of Merit</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/18IDZODvQmZvffs_fFy-661CyturFOxFZ" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-dsAlgo">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/azure.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Microsoft Azure Computing AZ-900 - Cloud Fundamentals</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18e0ofheSCiTx3XYcjqS-uZcBaNjAd8K4/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-books">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/Great Learning Java.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Great Learning Java Certification</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/18RRZJbkcrdHXG7PxRe4sLd3dd2WlkJ4H" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-js">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/html cass and javascript.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>HTML, CSS, & JavaScript - Certification Course</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18ezZ95C36R3Ebl0lktNk6Y_-sAOnTzoa/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-js">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/react.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Mastering React Crash Course by PROPER DOT INSTITUTE</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18TXDLvlvQeeGQW5yeuvsIaCaH8yLjTAN/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-books">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/rbi 90.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>RBI Nationwide Online Quiz 2024 - Certificate of Participation</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18fW1jNEbcCeJ9lidGWp2J-IcQgFhcx3R/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- End of JS Links -->
-
-                <!-- HTML & CSS Links Start -->
-                <div class="col-lg-4 col-md-6 portfolio-item filter-dsAlgo">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/ibm cloud.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>IBM Journey to Cloud - Envisioning Your Solution Certification</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18i2LhwBeI7_47-EHD4AgMHVtxtHcA8Yj/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-dsAlgo">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/AWS_Academy_Graduate___AWS_Academy_Cloud_Foundations_Badge20241101-27-hs9ryd_page-0001.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>AWS Academy Cloud Foundations</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18yBQMP-EFYtZ9D5dfrXxeujH8Lsigd3V/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i></a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-books">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/google.webp" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Google-Introduction to Generative AI Certification</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://www.cloudskillsboost.google/public_profiles/e2c3e830-e282-4e1e-a7de-6705b909792c/badges/8208434?utm_medium=social&utm_so" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i></a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- End of HTML & CSS Links -->
-
-                <!-- DS & Algo Links -->
-                <div class="col-lg-4 col-md-6 portfolio-item filter-htmlcss">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/1710697231181.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Data DNA Certication of Achievement</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/18IDZODvQmZvffs_fFy-661CyturFOxFZ" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-books">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/srm.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>CICADA 3301 -SRM TECHNOZARRE'24</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/drive/folders/18nafdcszCocnX6UMU42CvmRW2sBsK0Ah" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 portfolio-item filter-books">
-                    <div class="portfolio-wrap">
-                        <img src="assets/img/certificates/ozmenta participation.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>OZMENTA'24 PARTICIPATION</h4>
-                            <p></p>
-                            <div class="portfolio-links">
-                                <a href="https://drive.google.com/file/d/18WRqZsoOlPtqJhb2NuvJv5zt3LcGNrPQ/view?usp=drivesdk" title="Open in New tab" target="_blank"><i class="bx bx-copy bx-tada-hover"></i>
-                </a>
-                  <i class='bx bxl-whatsapp bx-tada-hover bx-lg' title="Click to share in Whatsapp" id="mobile-share"></i>
-                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SnackBar for every time link is copied -->
-        <div id="snackbar">Link copied to clipboard</div>
-
-    </section>
-<!--End of Techincal Stack-->
-
     <!-- ======= Contact Section ======= -->
     <section id="contact" class="contact">
         <div class="container">
 
-            <div class="section-title">
-                <h2>Contact</h2>
-                <p>Still need some help?</p>
+            <div class="section-title section-title--main">
+                <h2>Let&rsquo;s work together</h2>
             </div>
 
             <div class="row mt-2">
@@ -1345,7 +1230,7 @@
                     <div class="info-box">
                         <i class="bx bx-map bx-fade-down-hover"></i>
                         <h3>My Address</h3>
-                        <p>chennai, India</p>
+                        <p>Chennai, India</p>
                     </div>
                 </div>
 
@@ -1364,19 +1249,19 @@
                     <div class="info-box">
                         <i class="bx bx-envelope bx-tada-hover"></i>
                         <h3>Email Me</h3>
-                        <p>guruprasathmeet@gmail.com</p>
+                        <p><a href="mailto:guruprasathmeet@gmail.com">guruprasathmeet@gmail.com</a></p>
                     </div>
                 </div>
                 <div class="col-md-6 mt-4 d-flex align-items-stretch bx-tada-hover">
                     <div class="info-box">
                         <i class="bx bx-phone-call"></i>
                         <h3>Call Me</h3>
-                        <p>+91 7305883633</p>
+                        <p><a href="tel:+917305883633">+91 73058 83633</a></p>
                     </div>
                 </div>
             </div>
 
-            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" name="contact-form" enctype="text/plain" target="hidden_iframe" role="form" class="contact-form mt-4">
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" name="contact-form" role="form" class="contact-form mt-4">
                 <div class="form-row">
                     <div class="col-md-6 form-group">
                         <input type="hidden" name="access_key" value="33d1a367-3032-4a70-a376-b168e59f9ef2">
@@ -1389,7 +1274,7 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <input type="text" class="form-control" name="Subject" id="entry.839337160" placeholder="Subject" data-rule="minlen:4" data-msg="Please enter at least 8 chars of subject" />
+                    <input type="text" class="form-control" name="Subject" id="entry.839337160" placeholder="Subject" data-rule="minlen:4" data-msg="Please enter at least 4 chars of subject" />
                     <div class="validate"></div>
                 </div>
                 <div class="form-group">
@@ -1403,14 +1288,13 @@
                 </div>
                 <div class="text-center"><button type="submit">Send Message</button></div>
             </form>
-            <iframe name="hidden_iframe" id="hidden_iframe" style="display: none;"></iframe>
-
+            
         </div>
     </section>
 
 
     <!-- ======= Scroll to top button ======= -->
-    <a id="back2Top" title="Back to top" href="#">&#10148;</a>
+    <a id="back2Top" title="Back to top" href="#header">&#10148;</a>
 
     <!-- ======= Page Loader at starting of the page ======= -->
     <div id="loading"></div>
@@ -1420,7 +1304,7 @@
     <script src="assets/vendor/jquery/jquery.min.js"></script>
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="assets/vendor/jquery.easing/jquery.easing.min.js"></script>
-    <script src="assets/vendor/email-form/validate.js"></script>
+    <script src="assets/vendor/email-form/validate.js?v=20261207l"></script>
     <script src="assets/vendor/waypoints/jquery.waypoints.min.js"></script>
     <script src="assets/vendor/counterup/counterup.min.js"></script>
     <script src="assets/vendor/owl.carousel/owl.carousel.min.js"></script>
@@ -1428,7 +1312,9 @@
     <script src="assets/vendor/venobox/venobox.min.js"></script>
 
     <!-- Template Main JS File -->
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=20261207p"></script>
+    <script src="assets/js/cosmos.js?v=20261207l"></script>
+    <script type="module" src="assets/js/starfield.js?v=20261207o"></script>
 
 </body>
 

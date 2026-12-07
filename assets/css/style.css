@@ -1583,3 +1583,717 @@ section .container {
         background-size: 100px;
     }
 }
+/* Certificates: give every card the same size, whatever the image shape.
+   Portrait certificates are shown whole (letterboxed) instead of stretching the card. */
+.portfolio .portfolio-wrap img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.414 / 1;
+    object-fit: contain;
+    background: #111;
+}
+
+/*--------------------------------------------------------------
+# Polish pass (Dec 2026): same galaxy, black and green look, refined
+--------------------------------------------------------------*/
+:root {
+    --green: #18d26e;
+    --green-soft: rgba(24, 210, 110, 0.14);
+    --ink: #f2f5f3;
+    --ink-2: rgba(242, 245, 243, 0.74);
+    --ink-3: rgba(242, 245, 243, 0.55);
+    --line: rgba(255, 255, 255, 0.09);
+    --panel: rgba(255, 255, 255, 0.035);
+}
+
+body {
+    color: var(--ink-2);
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--green);
+}
+
+h1, h2, h3, h4, h5, h6,
+.counts .count-box p {
+    font-family: "Poppins", sans-serif;
+}
+
+::selection {
+    background: var(--green);
+    color: #04140b;
+}
+
+:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+html {
+    scrollbar-color: #2b3a32 #050505;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #2b3a32; border-radius: 10px; border: 2px solid #050505; }
+::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+a { text-underline-offset: 3px; }
+
+/* Home screen */
+#header:not(.header-top) h1 {
+    font-size: clamp(44px, 6vw, 76px);
+    letter-spacing: -0.02em;
+}
+
+#header:not(.header-top) h2 {
+    font-size: clamp(18px, 2vw, 24px);
+    margin-top: 18px;
+}
+
+#header h2 span {
+    color: var(--green);
+}
+
+.header-meta {
+    margin: 14px 0 0;
+    color: var(--ink-3);
+    font-size: 15px;
+    letter-spacing: 0.01em;
+}
+
+.header-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0 34px;
+}
+
+.btn-solid,
+.btn-line {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 6px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-solid {
+    background: var(--green);
+    color: #04140b;
+}
+
+.btn-solid:hover {
+    background: #35e888;
+    color: #04140b;
+    transform: translateY(-1px);
+}
+
+.btn-line {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+}
+
+.btn-line:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+#header.header-top .header-meta,
+#header.header-top .header-cta {
+    display: none;
+}
+
+/* Section headings: one clear title, green rule underneath */
+.section-title--main h2 {
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    color: #fff;
+    margin: 0 0 36px;
+}
+
+.section-title h2::after {
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin: 14px 0 0;
+    border-radius: 2px;
+    background: var(--green);
+}
+
+.section-title:not(.section-title--main) h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #fff;
+    margin: 0 0 24px;
+}
+
+.section-title:not(.section-title--main) h2::after {
+    width: 32px;
+    height: 2px;
+    margin-top: 10px;
+}
+
+section .container {
+    padding: 44px 40px;
+}
+
+section .container:first-child {
+    border-top: 1px solid var(--line);
+}
+
+/* About */
+.about-me .content h3 {
+    font-size: 22px;
+    line-height: 1.35;
+    margin-bottom: 18px;
+}
+
+.about-me .content .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 28px;
+    margin-bottom: 18px;
+}
+
+.about-me .content p {
+    line-height: 1.75;
+    max-width: 70ch;
+}
+
+.about-me .content .lead-in {
+    color: var(--ink);
+    font-size: 17px;
+}
+
+.about-me img {
+    border-radius: 10px;
+}
+
+/* Counters */
+.counts .count-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.counts .count-box span {
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+
+.counts .count-box p {
+    color: var(--ink-3);
+}
+
+.counts .count-box i {
+    color: var(--green);
+    background: #0b0f0d;
+    border: 1px solid var(--line);
+}
+
+/* Interests: single accent */
+.interests .icon-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.interests .icon-box i,
+.interests .icon-box .icon-svg {
+    color: var(--green);
+}
+
+.interests .icon-box .icon-svg {
+    width: 30px;
+    height: 30px;
+    margin-right: 12px;
+    flex: none;
+}
+
+.interests .icon-box:hover {
+    border-color: rgba(24, 210, 110, 0.45);
+    background: var(--green-soft);
+}
+
+/* Resume */
+.resume .resume-title {
+    font-size: 22px;
+}
+
+.resume .resume-item h4 {
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+}
+
+.resume .resume-item h5 {
+    font-size: 14px;
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.resume .resume-item ul li,
+.resume .resume-item p {
+    line-height: 1.65;
+}
+
+/* Projects */
+.group-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 8px 0 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.quotes .row > .col-12:not(:first-child) .group-title {
+    margin-top: 28px;
+}
+
+.quotes .icon-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 28px 26px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.quotes .icon-box .icon {
+    margin: 0 0 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: var(--green-soft);
+}
+
+.quotes .icon-box .icon::before {
+    display: none;
+}
+
+.quotes .icon-box .icon i {
+    color: var(--green);
+    font-size: 24px;
+}
+
+.quotes .author-img-quotes {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-width: 3px;
+    margin-bottom: 18px;
+}
+
+.quotes .icon-box h4 {
+    font-size: 19px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.quotes .icon-box h4 .badge {
+    font-size: 11px;
+    font-weight: 600;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+
+.quotes .icon-box p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+}
+
+.quotes .icon-box p.stack {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 13px;
+    color: var(--green);
+}
+
+.quotes .icon-box:hover {
+    background: rgba(24, 210, 110, 0.06);
+    border-color: rgba(24, 210, 110, 0.45);
+    transform: translateY(-2px);
+}
+
+.quotes .icon-box:hover .icon {
+    background: var(--green-soft);
+}
+
+.quotes .icon-box:hover .icon i {
+    color: var(--green);
+}
+
+.quotes .icon-box:hover p {
+    color: var(--ink-2);
+}
+
+.quotes .icon-box:hover p.stack {
+    color: var(--green);
+}
+
+/* Certifications */
+.portfolio #portfolio-flters li {
+    border-radius: 6px;
+}
+
+.portfolio .portfolio-wrap {
+    border-radius: 8px;
+    border: 1px solid var(--line);
+}
+
+/* Certificate visible at rest; caption sits on a bottom fade; the corner
+   brackets and full darkening arrive on hover */
+.portfolio .portfolio-wrap .portfolio-info {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.72) 38%, rgba(0, 0, 0, 0) 72%);
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+    padding: 16px 18px;
+}
+
+.portfolio .portfolio-wrap .portfolio-info h4 {
+    font-size: 15px;
+    line-height: 1.35;
+    margin: 0 0 4px;
+}
+
+.portfolio .portfolio-wrap .portfolio-info p {
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+}
+
+.portfolio .portfolio-wrap .portfolio-links {
+    margin-top: 6px;
+}
+
+.portfolio .portfolio-wrap .portfolio-links a {
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+.portfolio .portfolio-wrap .portfolio-info::before,
+.portfolio .portfolio-wrap .portfolio-info::after {
+    opacity: 0;
+    border-color: var(--green);
+}
+
+.portfolio .portfolio-wrap:hover .portfolio-info {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.8) 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.portfolio .portfolio-wrap:hover .portfolio-info::before,
+.portfolio .portfolio-wrap:hover .portfolio-info::after {
+    opacity: 1;
+}
+
+/* Contact */
+.contact .info-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.contact .info-box i.bx {
+    color: var(--green);
+}
+
+.contact .info-box h3 {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.contact .info-box p a {
+    color: var(--green);
+}
+
+.contact .contact-form {
+    border-radius: 10px;
+    border: 1px solid var(--line);
+}
+
+.contact .contact-form input,
+.contact .contact-form textarea {
+    border-radius: 6px;
+    color: #fff;
+}
+
+.contact .contact-form input::placeholder,
+.contact .contact-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.contact .contact-form button[type="submit"] {
+    border-radius: 6px;
+    min-height: 46px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+}
+
+.contact .contact-form button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+@media (max-width: 768px) {
+    section .container {
+        padding: 28px 20px;
+    }
+    .about-me .content .facts {
+        grid-template-columns: 1fr;
+    }
+    .header-cta {
+        margin-bottom: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Rotating headline: only one phrase visible at a time */
+.cd-headline.rotate-1 .cd-words-wrapper {
+    perspective: 300px;
+}
+
+.cd-headline.rotate-1 b {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform-origin: 50% 100%;
+}
+
+.cd-headline.rotate-1 b.is-hidden {
+    opacity: 0;
+}
+
+/* Readable text on green fills */
+.portfolio #portfolio-flters li:hover,
+.portfolio #portfolio-flters li.filter-active,
+.contact .contact-form button[type="submit"],
+.contact .contact-form button[type="submit"]:hover,
+.contact .contact-form .sent-message,
+#header .social-links a:hover,
+.contact .info-box .social-links a:hover {
+    color: #04140b;
+}
+
+.skills .skill-group {
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Keep the fixed top bar on one line at every laptop width and zoom level */
+#header.header-top h1,
+#header.header-top h1 a,
+.nav-menu a {
+    white-space: nowrap;
+}
+
+#header.header-top .container {
+    gap: 24px;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    #header.header-top h1 {
+        font-size: 28px;
+    }
+    .nav-menu a {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .nav-menu li + li {
+        margin-left: 20px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .about-me .content .facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*--------------------------------------------------------------
+# Cosmos theme
+--------------------------------------------------------------*/
+#cosmos {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Let the sky show faintly through the section panels */
+section .container {
+    background: rgba(2, 5, 4, 0.82);
+}
+
+/* 3D starfield across the whole page */
+#starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#starfield.is-ready {
+    opacity: 1;
+}
+
+#starfield canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+#header .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Profile photo with an orbit ring and a small green moon */
+.orbit {
+    position: relative;
+    isolation: isolate;
+}
+
+.orbit img {
+    position: relative;
+    z-index: 1;
+}
+
+.orbit::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border: 1px solid rgba(24, 210, 110, 0.35);
+    border-radius: 16px;
+    z-index: 0;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px 2px rgba(24, 210, 110, 0.55);
+    z-index: 2;
+    offset-path: inset(-14px round 16px);
+    offset-rotate: 0deg;
+    animation: orbit-travel 14s linear infinite;
+}
+
+@keyframes orbit-travel {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+}
+
+@supports not (offset-path: inset(0)) {
+    .orbit::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbit::after { animation: none; }
+}
+
+/* Smaller profile photo in About */
+.about-me .orbit {
+    max-width: 260px;
+    margin: 14px auto 0;
+}
+
+/* Phones and tablets: centre the whole home-screen intro, not just the name */
+@media (max-width: 992px) {
+    #header:not(.header-top) h2,
+    #header:not(.header-top) .header-meta {
+        text-align: center;
+    }
+    #header:not(.header-top) .cd-words-wrapper {
+        display: block;
+        margin: 0 auto;
+        text-align: center;
+    }
+    #header:not(.header-top) .cd-headline.rotate-1 .cd-words-wrapper b {
+        left: 0;
+        right: 0;
+    }
+}
+
+/* Project stage badges (PoC / Prototype) */
+.quotes .icon-box h4 .badge.stage {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: transparent;
+    white-space: nowrap;
+}
+
+.quotes .icon-box h4 .stage--poc {
+    color: var(--ink-2);
+    border: 1px solid rgba(242, 245, 243, 0.28);
+}
+
+.quotes .icon-box h4 .stage--prototype {
+    color: var(--green);
+    border: 1px solid rgba(24, 210, 110, 0.55);
+    background: rgba(24, 210, 110, 0.08);
+}
+
+/* Featured project (Aura LMS: final year project) */
+.quotes .icon-box--featured {
+    position: relative;
+    border-color: rgba(24, 210, 110, 0.55);
+    box-shadow: 0 0 0 1px rgba(24, 210, 110, 0.15), 0 10px 30px -12px rgba(24, 210, 110, 0.35);
+}
+
+.quotes .icon-box .feature-tag {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--green);
+    color: #04140b;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.quotes .icon-box .feature-tag i {
+    font-size: 13px;
+}

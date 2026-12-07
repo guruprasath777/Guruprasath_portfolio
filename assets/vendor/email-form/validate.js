@@ -124,36 +124,40 @@ jQuery(document).ready(function($) {
         this_form.find(".sent-message").slideUp();
         this_form.find(".error-message").slideUp();
         this_form.find(".loading").slideDown();
-        let msg = "OK";
-        setTimeout(() => {
-            if (msg == "OK") {
-                this_form.find(".loading").slideUp();
-                this_form.find(".sent-message").slideDown();
-                this_form.find("input:not(input[type=submit]), textarea").val("");
-                setTimeout(() => {
-                    this_form.find(".sent-message").slideUp();
-                }, 3000);
-            } else {
-                this_form.find(".loading").slideUp();
-                this_form.find(".error-message").slideDown().html(msg);
-            }
-        }, 5000);
+        var button = this_form.find("button[type=submit]").prop("disabled", true);
 
+        function showError(text) {
+            this_form.find(".loading").slideUp();
+            this_form.find(".error-message").text(text).slideDown();
+        }
+
+        // Web3Forms replies with JSON: { success: true|false, message: "..." }
         $.ajax({
             type: "POST",
             url: action,
             data: str,
-            success: function(msg) {
-                if (msg == "OK") {
+            dataType: "json",
+            headers: { Accept: "application/json" },
+        })
+            .done(function(res) {
+                if (res && res.success) {
                     this_form.find(".loading").slideUp();
                     this_form.find(".sent-message").slideDown();
-                    this_form.find("input:not(input[type=submit]), textarea").val("");
+                    // keep the hidden access_key; clear only what the visitor typed
+                    this_form.find("input[type=text], input[type=email], textarea").val("");
+                    setTimeout(function() {
+                        this_form.find(".sent-message").slideUp();
+                    }, 5000);
                 } else {
-                    this_form.find(".loading").slideUp();
-                    this_form.find(".error-message").slideDown().html(msg);
+                    showError((res && res.message) || "Something went wrong. Please email me directly.");
                 }
-            },
-        });
+            })
+            .fail(function() {
+                showError("Could not send your message. Please check your connection or email me directly.");
+            })
+            .always(function() {
+                button.prop("disabled", false);
+            });
         return false;
     });
 });

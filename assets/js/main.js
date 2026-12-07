@@ -51,6 +51,15 @@
         }
     });
 
+    // Buttons on the home screen open a section the same way the menu does
+    $(document).on("click", ".js-goto", function(e) {
+        var link = $('.nav-menu a[href="' + this.hash + '"]');
+        if (link.length) {
+            e.preventDefault();
+            link.trigger("click");
+        }
+    });
+
     // Activate/show sections on load with hash links
     if (window.location.hash) {
         var initial_nav = window.location.hash;
@@ -75,7 +84,7 @@
         });
         $("body").append($mobile_nav);
         $("body").prepend(
-            '<button type="button" class="mobile-nav-toggle d-lg-none"><i class="icofont-navigation-menu"></i></button>'
+            '<button type="button" class="mobile-nav-toggle d-lg-none" aria-label="Open menu"><i class="icofont-navigation-menu" aria-hidden="true"></i></button>'
         );
         $("body").append('<div class="mobile-nav-overly"></div>');
 
@@ -388,9 +397,8 @@ function hideLoader() {
     $("#loading").hide();
 }
 
-// $(window).ready(hideLoader);
-
-// Strongly recommended: Hide loader after 20 seconds, even if the page hasn't finished loading
+// Hide the loader as soon as the page has loaded, and never show it longer than 4.5s
+$(window).on("load", hideLoader);
 setTimeout(hideLoader, 4500);
 
 //Copy to clipboard
