@@ -1,7 +1,27 @@
 !(function($) {
     "use strict";
 
-    // Nav Menu
+    // Nav Menu: one section at a time. Leaving the home screen, the name and menu
+    // glide up into the top bar; every switch gives the sky a short jump to light speed.
+    var pendingShow = 0;
+
+    function showSection(hash) {
+        $("section").removeClass("section-show");
+        $(hash).addClass("section-show");
+    }
+
+    function warpJump() {
+        if (window.GJ && GJ.sky && GJ.sky.warp) GJ.sky.warp("travel");
+    }
+
+    function hero() {
+        return (window.GJ && GJ.hero) || {
+            toBar: function (apply) { apply(); },
+            toHero: function (apply) { apply(); },
+            isLeaving: function () { return false; }
+        };
+    }
+
     $(document).on("click", ".nav-menu a, .mobile-nav a", function(e) {
         if (
             location.pathname.replace(/^\//, "") ==
@@ -15,21 +35,7 @@
 
                 if ($(this).parents(".nav-menu, .mobile-nav").length) {
                     $(".nav-menu .active, .mobile-nav .active").removeClass("active");
-                    $(this).closest("li").addClass("active");
-                }
-
-                if (!$("#header").hasClass("header-top")) {
-                    $("#header").addClass("header-top");
-                    setTimeout(function() {
-                        $("section").removeClass("section-show");
-                        $(hash).addClass("section-show");
-                    }, 350);
-                } else {
-                    $("html, body").animate({
-                        scrollTop: 0
-                    }, "slow");
-                    $("section").removeClass("section-show");
-                    $(hash).addClass("section-show");
+                    $(".nav-menu, .mobile-nav").find('a[href="' + hash + '"]').closest("li").addClass("active");
                 }
 
                 if ($("body").hasClass("mobile-nav-active")) {
@@ -40,10 +46,36 @@
                     $(".mobile-nav-overly").fadeOut();
                 }
 
+                var $header = $("#header");
+                var atHome = !$header.hasClass("header-top") && !hero().isLeaving();
+                clearTimeout(pendingShow);
+
                 if (hash == "#header") {
-                    $("#header").removeClass("header-top");
+                    if (atHome) return false;
                     $("section").removeClass("section-show");
-                    return;
+                    warpJump();
+                    hero().toHero(function () {
+                        $header.removeClass("header-top");
+                    });
+                    return false;
+                }
+
+                if ($(hash).hasClass("section-show")) {
+                    $("html, body").animate({ scrollTop: 0 }, "slow");
+                    return false;
+                }
+
+                warpJump();
+                if (!$header.hasClass("header-top")) {
+                    hero().toBar(function () {
+                        $header.addClass("header-top");
+                    });
+                    pendingShow = setTimeout(function() {
+                        showSection(hash);
+                    }, 350);
+                } else {
+                    $("html, body").scrollTop(0);
+                    showSection(hash);
                 }
 
                 return false;
@@ -170,236 +202,40 @@
     });
 })(jQuery);
 
-/** For animation in home page */
-
-jQuery(document).ready(function($) {
-    //set animation timing
-    var animationDelay = 2500,
-        //loading bar effect
-        barAnimationDelay = 3800,
-        barWaiting = barAnimationDelay - 3000, //3000 is the duration of the transition on the loading bar - set in the scss/css file
-        //letters effect
-        lettersDelay = 50,
-        //type effect
-        typeLettersDelay = 150,
-        selectionDuration = 500,
-        typeAnimationDelay = selectionDuration + 800,
-        //clip effect
-        revealDuration = 600,
-        revealAnimationDelay = 1500;
-
-    initHeadline();
-
-    function initHeadline() {
-        //insert <i> element for each letter of a changing word
-        singleLetters($(".cd-headline.letters").find("b"));
-        //initialise headline animation
-        animateHeadline($(".cd-headline"));
-    }
-
-    function singleLetters($words) {
-        $words.each(function() {
-            var word = $(this),
-                letters = word.text().split(""),
-                selected = word.hasClass("is-visible");
-            for (i in letters) {
-                if (word.parents(".rotate-2").length > 0)
-                    letters[i] = "<em>" + letters[i] + "</em>";
-                letters[i] = selected ?
-                    '<i class="in">' + letters[i] + "</i>" :
-                    "<i>" + letters[i] + "</i>";
-            }
-            var newLetters = letters.join("");
-            word.html(newLetters).css("opacity", 1);
-        });
-    }
-
-    function animateHeadline($headlines) {
-        var duration = animationDelay;
-        $headlines.each(function() {
-            var headline = $(this);
-
-            if (headline.hasClass("loading-bar")) {
-                duration = barAnimationDelay;
-                setTimeout(function() {
-                    headline.find(".cd-words-wrapper").addClass("is-loading");
-                }, barWaiting);
-            } else if (headline.hasClass("clip")) {
-                var spanWrapper = headline.find(".cd-words-wrapper"),
-                    newWidth = spanWrapper.width() + 10;
-                spanWrapper.css("width", newWidth);
-            } else if (!headline.hasClass("type")) {
-                //assign to .cd-words-wrapper the width of its longest word
-                var words = headline.find(".cd-words-wrapper b"),
-                    width = 0;
-                words.each(function() {
-                    var wordWidth = $(this).width();
-                    if (wordWidth > width) width = wordWidth;
-                });
-                headline.find(".cd-words-wrapper").css("width", width);
-            }
-
-            //trigger animation
-            setTimeout(function() {
-                hideWord(headline.find(".is-visible").eq(0));
-            }, duration);
-        });
-    }
-
-    function hideWord($word) {
-        var nextWord = takeNext($word);
-
-        if ($word.parents(".cd-headline").hasClass("type")) {
-            var parentSpan = $word.parent(".cd-words-wrapper");
-            parentSpan.addClass("selected").removeClass("waiting");
-            setTimeout(function() {
-                parentSpan.removeClass("selected");
-                $word
-                    .removeClass("is-visible")
-                    .addClass("is-hidden")
-                    .children("i")
-                    .removeClass("in")
-                    .addClass("out");
-            }, selectionDuration);
-            setTimeout(function() {
-                showWord(nextWord, typeLettersDelay);
-            }, typeAnimationDelay);
-        } else if ($word.parents(".cd-headline").hasClass("letters")) {
-            var bool =
-                $word.children("i").length >= nextWord.children("i").length ?
-                true :
-                false;
-            hideLetter($word.find("i").eq(0), $word, bool, lettersDelay);
-            showLetter(nextWord.find("i").eq(0), nextWord, bool, lettersDelay);
-        } else if ($word.parents(".cd-headline").hasClass("clip")) {
-            $word
-                .parents(".cd-words-wrapper")
-                .animate({
-                    width: "2px"
-                }, revealDuration, function() {
-                    switchWord($word, nextWord);
-                    showWord(nextWord);
-                });
-        } else if ($word.parents(".cd-headline").hasClass("loading-bar")) {
-            $word.parents(".cd-words-wrapper").removeClass("is-loading");
-            switchWord($word, nextWord);
-            setTimeout(function() {
-                hideWord(nextWord);
-            }, barAnimationDelay);
-            setTimeout(function() {
-                $word.parents(".cd-words-wrapper").addClass("is-loading");
-            }, barWaiting);
-        } else {
-            switchWord($word, nextWord);
-            setTimeout(function() {
-                hideWord(nextWord);
-            }, animationDelay);
-        }
-    }
-
-    function showWord($word, $duration) {
-        if ($word.parents(".cd-headline").hasClass("type")) {
-            showLetter($word.find("i").eq(0), $word, false, $duration);
-            $word.addClass("is-visible").removeClass("is-hidden");
-        } else if ($word.parents(".cd-headline").hasClass("clip")) {
-            $word
-                .parents(".cd-words-wrapper")
-                .animate({
-                    width: $word.width() + 10
-                }, revealDuration, function() {
-                    setTimeout(function() {
-                        hideWord($word);
-                    }, revealAnimationDelay);
-                });
-        }
-    }
-
-    function hideLetter($letter, $word, $bool, $duration) {
-        $letter.removeClass("in").addClass("out");
-
-        if (!$letter.is(":last-child")) {
-            setTimeout(function() {
-                hideLetter($letter.next(), $word, $bool, $duration);
-            }, $duration);
-        } else if ($bool) {
-            setTimeout(function() {
-                hideWord(takeNext($word));
-            }, animationDelay);
-        }
-
-        if ($letter.is(":last-child") && $("html").hasClass("no-csstransitions")) {
-            var nextWord = takeNext($word);
-            switchWord($word, nextWord);
-        }
-    }
-
-    function showLetter($letter, $word, $bool, $duration) {
-        $letter.addClass("in").removeClass("out");
-
-        if (!$letter.is(":last-child")) {
-            setTimeout(function() {
-                showLetter($letter.next(), $word, $bool, $duration);
-            }, $duration);
-        } else {
-            if ($word.parents(".cd-headline").hasClass("type")) {
-                setTimeout(function() {
-                    $word.parents(".cd-words-wrapper").addClass("waiting");
-                }, 200);
-            }
-            if (!$bool) {
-                setTimeout(function() {
-                    hideWord($word);
-                }, animationDelay);
-            }
-        }
-    }
-
-    function takeNext($word) {
-        return !$word.is(":last-child") ?
-            $word.next() :
-            $word.parent().children().eq(0);
-    }
-
-    function takePrev($word) {
-        return !$word.is(":first-child") ?
-            $word.prev() :
-            $word.parent().children().last();
-    }
-
-    function switchWord($oldWord, $newWord) {
-        $oldWord.removeClass("is-visible").addClass("is-hidden");
-        $newWord.removeClass("is-hidden").addClass("is-visible");
-    }
-});
-
 /** Scroll bar bottom to top button JS */
 
-$(window).scroll(function() {
-    var height = $(window).scrollTop();
-    if (height > 100) {
-        $("#back2Top").fadeIn();
-    } else {
-        $("#back2Top").fadeOut();
+// Appears after a little scrolling; the green ring fills as you read down the section
+(function() {
+    var btn = document.getElementById("back2Top");
+    if (!btn) return;
+    var ring = btn.querySelector(".b2t-ring circle");
+    var LENGTH = 2 * Math.PI * 22.5;
+    var queued = false;
+
+    function update() {
+        queued = false;
+        var top = window.scrollY || document.documentElement.scrollTop;
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        btn.classList.toggle("is-visible", top > 100);
+        if (ring) ring.style.strokeDashoffset = (LENGTH * (1 - (max > 0 ? Math.min(1, top / max) : 0))).toFixed(1);
     }
-});
-$(document).ready(function() {
-    $("#back2Top").click(function(event) {
+
+    window.addEventListener("scroll", function() {
+        if (!queued) {
+            queued = true;
+            requestAnimationFrame(update);
+        }
+    }, { passive: true });
+
+    btn.addEventListener("click", function(event) {
         event.preventDefault();
-        $("html, body").animate({
-            scrollTop: 0
-        }, "slow");
-        return false;
+        var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
     });
-});
+
+    update();
+})();
 /*Scroll to top when arrow up clicked END*/
-
-function hideLoader() {
-    $("#loading").hide();
-}
-
-// Hide the loader as soon as the page has loaded, and never show it longer than 4.5s
-$(window).on("load", hideLoader);
-setTimeout(hideLoader, 4500);
 
 //Copy to clipboard
 function copyToClipboard(id) {

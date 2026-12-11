@@ -9,8 +9,32 @@
     <meta content="Guruprasath J - Software Engineer building AI, computer vision, XR and full-stack applications. Based in Chennai, India." name="description">
     <meta content="Guruprasath J, Software Engineer, AI Engineer, Computer Vision, XR Developer, Unity, React, Full Stack, Chennai" name="keywords">
 
+    <meta name="theme-color" content="#020403">
+    <meta name="color-scheme" content="dark">
+
+    <!-- First visit: a short hello, then a jump to light speed. Set before anything paints. -->
+    <script>
+        (function (d, w) {
+            var h = d.documentElement, mode = "full";
+            try {
+                var force = /[?&]intro\b/.test(w.location.search);
+                if (!force && (w.localStorage.getItem("gj-intro-seen") || w.location.hash.length > 1)) mode = "short";
+            } catch (e) {}
+            if (w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches) mode = "calm";
+            h.setAttribute("data-intro", mode);
+            h.className += " js intro-pending";
+            w.GJ = { mode: mode };
+            // never leave the page covered if a script fails to load
+            setTimeout(function () { h.classList.remove("intro-pending"); }, 8000);
+        })(document, window);
+    </script>
+
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Vendor CSS Files -->
     <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -21,7 +45,7 @@
     <link href="assets/vendor/venobox/venobox.css" rel="stylesheet">
 
     <!-- Template Main CSS File -->
-    <link href="assets/css/style.css?v=20261207r" rel="stylesheet">
+    <link href="assets/css/style.css?v=20261211c" rel="stylesheet">
 
     <link rel="icon" type="image/jpeg" href="assets/img/background/profile.jpg">
 
@@ -30,44 +54,68 @@
 
 <body>
 
+    <!-- ======= Intro: hello in four languages, then the jump to light speed ======= -->
+    <div id="intro" class="intro" aria-hidden="true">
+        <p class="intro__brand">Guruprasath J</p>
+        <p class="intro__hello"><span class="intro__word" lang="ta">வணக்கம்</span></p>
+        <p class="intro__line">Every great journey starts with a single step&hellip; loading mine</p>
+        <p class="intro__count">000</p>
+        <span class="intro__bar"></span>
+    </div>
+    <script src="assets/js/intro.js?v=20261211a" async></script>
+
     <!-- Animated starfield behind everything -->
     <div id="starfield" aria-hidden="true"></div>
     <canvas id="cosmos" aria-hidden="true"></canvas>
 
     <!-- ======= Header ======= -->
     <header id="header" class="header-tops">
-        <div class="container">
-            <h1><a href="#header" class="js-goto">Guruprasath J</a></h1>
-            <h2 class="cd-headline rotate-1">Software Engineer building
-                <span class="cd-words-wrapper">
-          <b class="is-visible">AI &amp; Computer Vision Systems</b>
-          <b>XR &amp; VR Experiences</b>
-          <b>Full Stack Applications</b>
-        </span>
-            </h2>
+        <div class="hero-top reveal" style="--d: 620">
+            <div class="container">
+                <p class="hero-clock"><span class="hero-clock__dot" aria-hidden="true"></span>Chennai <time class="hero-clock__time" datetime="">--:--</time> IST</p>
+            </div>
+        </div>
 
-            <p class="header-meta">XR/AI Engineer at E16 AI XR Technologies &middot; Chennai, India</p>
-            <div class="header-cta">
-                <a href="#quotes" class="btn-solid js-goto">View my work</a>
-                <a href="#contact" class="btn-line js-goto">Contact me</a>
+        <div class="container">
+            <h1><a href="#header" class="js-goto hero-name" aria-label="Guruprasath J">Guruprasath J</a></h1>
+            <p class="hero-role reveal" style="--d: 300">
+                <span aria-hidden="true">Software Engineer building <span class="hero-role__word">AI &amp; Computer Vision Systems</span></span>
+                <span class="sr-only">Software Engineer building AI and computer vision systems, XR and VR experiences, and full-stack applications</span>
+            </p>
+
+            <p class="header-meta reveal" style="--d: 380">XR/AI Engineer at E16 AI XR Technologies &middot; Chennai, India</p>
+            <div class="header-cta reveal" style="--d: 460">
+                <a href="#quotes" class="btn-solid js-goto" data-magnetic>View my work <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+                <a href="#contact" class="btn-line js-goto" data-magnetic>Contact me</a>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/guruprasath-j-9006b3277?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener" class="linkedin" aria-label="LinkedIn" data-magnetic><i class="bx bxl-linkedin" aria-hidden="true"></i></a>
+                    <a href="https://github.com/guruprasath777" target="_blank" rel="noopener" class="linkedin" aria-label="GitHub" data-magnetic><i class="bx bxl-github" aria-hidden="true"></i></a>
+                </div>
             </div>
 
-            <nav class="nav-menu d-none d-lg-block">
+            <nav class="nav-menu d-none d-lg-block reveal" style="--d: 540" aria-label="Sections">
                 <ul>
-                    <li class="active"><a href="#header">Home</a></li>
-                    <li><a href="#about">About Me</a></li>
-                    <li><a href="#resume">Resume</a></li>
-                    <li><a href="#quotes">Projects</a></li>
-                    <li><a href="#portfolio">Certifications</a></li>
+                    <li class="active"><a href="#header"><span class="nav-num">00</span>Home</a></li>
+                    <li><a href="#about"><span class="nav-num">01</span>About Me</a></li>
+                    <li><a href="#resume"><span class="nav-num">02</span>Resume</a></li>
+                    <li><a href="#quotes"><span class="nav-num">03</span>Projects</a></li>
+                    <li><a href="#portfolio"><span class="nav-num">04</span>Certifications</a></li>
                     <!--<li><a href="#TS">Technical Stack</a></li> -->
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#contact"><span class="nav-num">05</span>Contact</a></li>
                 </ul>
             </nav>
             <!-- .nav-menu -->
+        </div>
 
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/guruprasath-j-9006b3277?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin"><i class="icofont-linkedin"></i></a>
-                <a href="https://github.com/guruprasath777" target="_blank" class="linkedin"><i class="icofont-github"></i></a>
+        <!-- Tools I work with, on a slow loop (the full list is in About) -->
+        <div class="hero-marquee reveal" style="--d: 680" aria-hidden="true">
+            <div class="hero-marquee__track">
+                <ul class="hero-marquee__group">
+                    <li>Python</li><li>OpenCV</li><li>YOLOv11</li><li>PyTorch</li><li>TensorFlow</li><li>MediaPipe</li><li>ONNX Runtime</li>
+                    <li>Llama 3.3</li><li>Unity</li><li>C#</li><li>OpenXR</li><li>Oculus SDK</li><li>PICO</li><li>Blender</li>
+                    <li>React</li><li>TypeScript</li><li>Next.js</li><li>Node.js</li><li>FastAPI</li><li>Django</li>
+                    <li>PostgreSQL</li><li>MongoDB</li><li>Power BI</li><li>Docker</li><li>AWS</li><li>Azure</li><li>Cloudflare Workers</li>
+                </ul>
             </div>
         </div>
     </header>
@@ -101,8 +149,8 @@
                         </div>
                     </div>
                     <p class="lead-in">Hello! I'm Guruprasath J, a Software Engineer specializing in AI, computer vision and XR. I currently work as an XR/AI Engineer at E16 AI XR Technologies in Chennai and a 2026 B.Tech Information Technology graduate from Velammal Institute of Technology (Anna University, CGPA 8.54/10).</p>
-                    <p>I work across three areas: XR development (Unity, OpenXR, Blender), AI and computer vision (Python, OpenCV, YOLO, PyTorch, TensorFlow, MediaPipe) and full-stack engineering (React, TypeScript, Node.js, Firebase, FastAPI, Google Cloud Run). I like owning a product end to end, from research and prototype through testing and deployment.</p>
-                    <p>I joined E16 AI XR Technologies as an intern in 2025 and was converted to full time in July 2026. Since then I have built VR safety training modules for industrial clients, face-recognition attendance systems, industrial inspection and intrusion detection prototypes, an AR virtual try-on app and internal web platforms. I also built HireHelper as a Full Stack Developer Intern at Infosys Springboard (Jan&ndash;Apr 2026).</p>
+                    <p>I work across three areas: AI and computer vision (Python, OpenCV, YOLO, PyTorch, TensorFlow, MediaPipe), XR development (Unity, OpenXR, Blender) and full-stack engineering (React, TypeScript, Node.js, Firebase, FastAPI, Google Cloud Run). I like owning a product end to end, from research and prototype through testing and deployment.</p>
+                    <p>I joined E16 AI XR Technologies as an intern in 2025 and was converted to full time in July 2026. Since then I have built face-recognition attendance systems, industrial inspection and intrusion detection prototypes, an AR virtual try-on app, VR safety training modules for industrial clients and internal web platforms. I also built HireHelper as a Full Stack Developer Intern at Infosys Springboard (Jan&ndash;Apr 2026).</p>
                     <p>Outside work I enjoy hackathons and teaching: I won the Naan Mudhalvan Unity Hackathon (2025), took 1st prize at Binary Brains, OZMENTA '24 and 3rd place at Innovate2k24 Project Expo, and have mentored 100+ students across MIT and other engineering colleges.</p>
                 </div>
             </div>
@@ -184,11 +232,6 @@
             <div class="row skills-content">
 
                 <div class="col-lg-4 col-md-6 mb-4">
-                    <h3 class="skill-group">XR Development</h3>
-                    <p>Unity, C#, OpenXR, XR Interaction Toolkit, Oculus SDK, PICO, Blender</p>
-                </div>
-
-                <div class="col-lg-4 col-md-6 mb-4">
                     <h3 class="skill-group">AI &amp; Computer Vision</h3>
                     <p>Python, OpenCV, YOLOv8 / YOLOv11, PyTorch, TensorFlow, Scikit-learn, MediaPipe, ONNX Runtime, Librosa</p>
                 </div>
@@ -196,6 +239,11 @@
                 <div class="col-lg-4 col-md-6 mb-4">
                     <h3 class="skill-group">Generative AI</h3>
                     <p>LLM integration (Groq API / Llama 3.3 70B), AI-driven application features</p>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="skill-group">XR Development</h3>
+                    <p>Unity, C#, OpenXR, XR Interaction Toolkit, Oculus SDK, PICO, Blender</p>
                 </div>
 
                 <div class="col-lg-4 col-md-6 mb-4">
@@ -415,9 +463,9 @@
                         <h5>Jul 2026 - Present</h5>
                         <p><em>E16 AI XR Technologies, Chennai</em></p>
                         <ul>
-                            <li>Converted from internship to full time based on performance; independently own projects across XR, AI/ML and full-stack development.</li>
-                            <li>Built 7 VR safety training modules for an industrial client in Unity for PICO headsets, with animations, VFX/SFX, 5-language narration with runtime switching and custom Unity Editor tools.</li>
+                            <li>Converted from internship to full time based on performance; independently own projects across AI/ML, computer vision, XR and full-stack development.</li>
                             <li>Built computer-vision systems: face-recognition attendance with liveness check on Google Cloud Run, YOLO-based intrusion detection and industrial inspection prototypes.</li>
+                            <li>Built 7 VR safety training modules for an industrial client in Unity for PICO headsets, with animations, VFX/SFX, 5-language narration with runtime switching and custom Unity Editor tools.</li>
                             <li>Built and maintain an employee attendance and HR portal, and a Unity license/authorization system with a React admin panel.</li>
                         </ul>
                     </div>
@@ -462,37 +510,10 @@
 
             <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
                 <div class="icon-box">
-                    <div class="icon"><i class="bx bx-glasses"></i></div>
-                    <h4><span>VR Safety Training Modules</span></h4>
-                    <p>Seven VR safety training modules for an industrial client (gas cutting, welding, punching, drilling, mobile crane and more), with animations, VFX/SFX, a main dashboard and 5-language narration switchable at runtime.</p>
-                    <p class="stack">Unity &middot; C# &middot; PICO &middot; Blender</p>
-                </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
-                <div class="icon-box">
                     <div class="icon"><i class="bx bx-face"></i></div>
                     <h4><span>Face Attendance System</span></h4>
                     <p>Face recognition with a liveness check, deployed on Google Cloud Run, plus a kiosk web app with device pairing that feeds attendance into the company portal.</p>
                     <p class="stack">Python &middot; FastAPI &middot; OpenCV &middot; Google Cloud Run &middot; React</p>
-                </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
-                <div class="icon-box">
-                    <div class="icon"><i class="bx bx-id-card"></i></div>
-                    <h4><span>Employee Attendance Portal</span></h4>
-                    <p>Attendance, leave, timesheets, HR portal, notices and reports with role-based access, passkey device lock with Google Sign-In and automated backups. Built and maintained end to end.</p>
-                    <p class="stack">React &middot; TypeScript &middot; Firebase &middot; Cloudflare Workers</p>
-                </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
-                <div class="icon-box">
-                    <div class="icon"><i class="bx bx-key"></i></div>
-                    <h4><span>Unity License &amp; Authorization System</span></h4>
-                    <p>Device-locked licensing for Unity apps with offline validation and tamper-resistant authorization, plus a React admin panel for issuing license codes and tracking activations.</p>
-                    <p class="stack">Unity &middot; React &middot; Firebase</p>
                 </div>
             </div>
 
@@ -538,6 +559,33 @@
                     <h4><span>TryOn AR - Virtual Try-On</span></h4>
                     <p>Real-time cosmetics try-on using MediaPipe Face Mesh landmark tracking, with Firebase Auth and an Android WebView bridge for on-device rendering.</p>
                     <p class="stack">MediaPipe &middot; JavaScript &middot; Firebase &middot; Android</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-glasses"></i></div>
+                    <h4><span>VR Safety Training Modules</span></h4>
+                    <p>Seven VR safety training modules for an industrial client (gas cutting, welding, punching, drilling, mobile crane and more), with animations, VFX/SFX, a main dashboard and 5-language narration switchable at runtime.</p>
+                    <p class="stack">Unity &middot; C# &middot; PICO &middot; Blender</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-key"></i></div>
+                    <h4><span>Unity License &amp; Authorization System</span></h4>
+                    <p>Device-locked licensing for Unity apps with offline validation and tamper-resistant authorization, plus a React admin panel for issuing license codes and tracking activations.</p>
+                    <p class="stack">Unity &middot; React &middot; Firebase</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                <div class="icon-box">
+                    <div class="icon"><i class="bx bx-id-card"></i></div>
+                    <h4><span>Employee Attendance Portal</span></h4>
+                    <p>Attendance, leave, timesheets, HR portal, notices and reports with role-based access, passkey device lock with Google Sign-In and automated backups. Built and maintained end to end.</p>
+                    <p class="stack">React &middot; TypeScript &middot; Firebase &middot; Cloudflare Workers</p>
                 </div>
             </div>
 
@@ -1239,8 +1287,8 @@
                         <i class="bx bx-share-alt"></i>
                         <h3>Social Profiles</h3>
                         <div class="social-links">
-                            <a href="https://www.linkedin.com/in/guruprasath-j-9006b3277?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin"><i class="icofont-linkedin"></i></a>
-                            <a href="https://github.com/guruprasath777" target="_blank" class="linkedin"><i class="icofont-github"></i></a>
+                            <a href="https://www.linkedin.com/in/guruprasath-j-9006b3277?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener" class="linkedin" aria-label="LinkedIn"><i class="bx bxl-linkedin" aria-hidden="true"></i></a>
+                            <a href="https://github.com/guruprasath777" target="_blank" rel="noopener" class="linkedin" aria-label="GitHub"><i class="bx bxl-github" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>
@@ -1294,10 +1342,10 @@
 
 
     <!-- ======= Scroll to top button ======= -->
-    <a id="back2Top" title="Back to top" href="#header">&#10148;</a>
-
-    <!-- ======= Page Loader at starting of the page ======= -->
-    <div id="loading"></div>
+    <a id="back2Top" href="#header" aria-label="Back to top">
+        <svg class="b2t-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"></circle></svg>
+        <i class="bx bx-up-arrow-alt" aria-hidden="true"></i>
+    </a>
 
 
     <!-- Vendor JS Files -->
@@ -1312,9 +1360,11 @@
     <script src="assets/vendor/venobox/venobox.min.js"></script>
 
     <!-- Template Main JS File -->
-    <script src="assets/js/main.js?v=20261207p"></script>
-    <script src="assets/js/cosmos.js?v=20261207l"></script>
-    <script type="module" src="assets/js/starfield.js?v=20261207o"></script>
+    <script src="assets/js/hero.js?v=20261211a"></script>
+    <script src="assets/js/main.js?v=20261211b"></script>
+    <script src="assets/js/fx.js?v=20261211a"></script>
+    <script src="assets/js/cosmos.js?v=20261211a"></script>
+    <script type="module" src="assets/js/starfield.js?v=20261211a" onerror="document.dispatchEvent(new Event('gj:sky-ready'))"></script>
 
 </body>
 

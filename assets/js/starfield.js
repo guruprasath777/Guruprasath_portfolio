@@ -1,24 +1,42 @@
 /* Starfield (Three.js): thousands of stars at real depth fill the whole page.
-   The sky turns slowly, near stars drift past faster than far ones, every star
-   twinkles on its own rhythm, and the planets of our solar system and faint nebulae drift by. A still sky
-   for visitors who prefer reduced motion; paused while the tab is hidden.
-   If Three.js can't load, the page simply keeps its galaxy background. */
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+   The sky turns slowly, every star twinkles on its own rhythm, and the planets of
+   our solar system and faint nebulae drift by.
+   Warp: on the first visit the page arrives at light speed (streaks, a camera
+   fly-in and a widening view), and switching sections gives a short jump.
+   A still sky for visitors who prefer reduced motion; paused while the tab is
+   hidden. If Three.js can't load, the page simply keeps its galaxy background. */
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
 
 const mount = document.getElementById("starfield");
 
-if (mount) {
+function hasWebGL() {
+    try {
+        const c = document.createElement("canvas");
+        return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+    } catch (e) {
+        return false;
+    }
+}
+
+if (mount && !hasWebGL()) {
+    document.dispatchEvent(new Event("gj:sky-ready"));
+} else if (mount) {
+    const html = document.documentElement;
+    const GJ = (window.GJ = window.GJ || {});
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const small = window.matchMedia("(max-width: 767px)").matches;
+    const introMode = html.getAttribute("data-intro");   // full | short | calm
 
     const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "low-power" });
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
 
+    const BASE_FOV = 60;
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 400);
+    const camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.1, 400);
+    scene.add(camera);   // the warp streaks ride along with the camera
     const sky = new THREE.Group();
     scene.add(sky);
 
@@ -273,12 +291,170 @@ if (mount) {
         sky.add(sprite);
     });
 
+    // ---- Warp: light-speed streaks drawn as thin screen-space quads in camera space ----
+    // Each streak has a head and a tail along the view axis; its length follows the
+    // current speed, so at rest the streaks vanish and at full speed they stretch.
+    const STREAKS = small ? 420 : 900;
+    const streakGeo = new THREE.InstancedBufferGeometry();
+    streakGeo.setAttribute("position", new THREE.Float32BufferAttribute(new Array(12).fill(0), 3));
+    streakGeo.setAttribute("aSide", new THREE.Float32BufferAttribute([-1, 1, -1, 1], 1));
+    streakGeo.setAttribute("aEnd", new THREE.Float32BufferAttribute([0, 0, 1, 1], 1));
+    streakGeo.setIndex([0, 2, 1, 2, 3, 1]);
+    const sXY = new Float32Array(STREAKS * 2);
+    const sPhase = new Float32Array(STREAKS);
+    const sTint = new Float32Array(STREAKS);
+    const sW = new Float32Array(STREAKS);
+    for (let i = 0; i < STREAKS; i++) {
+        // keep the exact centre clear, so streaks open out around the vanishing point
+        const a = Math.random() * Math.PI * 2;
+        const r = 2.5 + Math.pow(Math.random(), 0.7) * 58;
+        sXY[i * 2] = Math.cos(a) * r;
+        sXY[i * 2 + 1] = Math.sin(a) * r;
+        sPhase[i] = Math.random();
+        sTint[i] = Math.random() < 0.14 ? 1 : 0;   // a share of them carry the site's green
+        sW[i] = 0.6 + Math.random() * 0.9;
+    }
+    streakGeo.setAttribute("aXY", new THREE.InstancedBufferAttribute(sXY, 2));
+    streakGeo.setAttribute("aPhase", new THREE.InstancedBufferAttribute(sPhase, 1));
+    streakGeo.setAttribute("aTint", new THREE.InstancedBufferAttribute(sTint, 1));
+    streakGeo.setAttribute("aW", new THREE.InstancedBufferAttribute(sW, 1));
+    streakGeo.instanceCount = STREAKS;
+
+    const streakMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+            uTravel: { value: 0 },
+            uLen: { value: 0 },
+            uDepth: { value: 180 },
+            uFade: { value: 0 },
+            uRes: { value: new THREE.Vector2(1, 1) },
+            uWidth: { value: 0.75 * dpr },
+            uGreen: { value: new THREE.Color("#18d26e") }
+        },
+        vertexShader: `
+            attribute float aSide; attribute float aEnd;
+            attribute vec2 aXY; attribute float aPhase; attribute float aTint; attribute float aW;
+            uniform float uTravel; uniform float uLen; uniform float uDepth; uniform float uFade;
+            uniform vec2 uRes; uniform float uWidth;
+            varying float vEnd; varying float vSide; varying float vAlpha; varying float vTint;
+            void main() {
+                float d = mod(aPhase * uDepth - uTravel, uDepth);   // how far ahead the head is
+                vec4 head = projectionMatrix * vec4(aXY, -(d + 2.0), 1.0);
+                vec4 tail = projectionMatrix * vec4(aXY, -(d + 2.0 + uLen), 1.0);
+                vec2 dir = head.xy / head.w * uRes - tail.xy / tail.w * uRes;
+                float len = length(dir);
+                dir = len > 0.0001 ? dir / len : vec2(0.0, 1.0);
+                vec4 p = mix(tail, head, aEnd);
+                p.xy += vec2(-dir.y, dir.x) * aSide * uWidth * aW / uRes * p.w;
+                gl_Position = p;
+                vEnd = aEnd; vSide = aSide; vTint = aTint;
+                vAlpha = uFade * (1.0 - smoothstep(uDepth * 0.55, uDepth, d)) * smoothstep(0.0, 8.0, d);
+            }`,
+        fragmentShader: `
+            uniform vec3 uGreen;
+            varying float vEnd; varying float vSide; varying float vAlpha; varying float vTint;
+            void main() {
+                float across = 1.0 - vSide * vSide;   // soft edges
+                float along = vEnd * vEnd;            // bright head, fading tail
+                vec3 col = mix(vec3(0.86, 0.92, 1.0), uGreen, vTint);
+                gl_FragColor = vec4(col, vAlpha * across * along);
+            }`
+    });
+    const streaks = new THREE.Mesh(streakGeo, streakMat);
+    streaks.frustumCulled = false;
+    streaks.visible = false;
+    camera.add(streaks);
+
+    function smooth(a, b, x) {
+        const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+        return t * t * (3 - 2 * t);
+    }
+    // Speed over the run, 0..1. Arrivals jump fast, cruise, then drop out of light
+    // speed slowly; a section jump is a short pulse.
+    const SHAPES = {
+        arrive: (p) => smooth(0, 0.16, p) * (1 - smooth(0.38, 1, p)),
+        travel: (p) => Math.pow(Math.sin(Math.PI * p), 1.6)
+    };
+    const RUNS = {
+        arrive: { dur: 1.8, z0: 75, speed: 330, len: 52, fov: 26, shape: "arrive" },
+        "arrive-short": { dur: 1.0, z0: 32, speed: 220, len: 30, fov: 14, shape: "arrive" },
+        travel: { dur: 0.55, z0: 0, speed: 150, len: 14, fov: 5, shape: "travel" }
+    };
+    // camera position follows the integral of the speed, so it stops exactly as the streaks die
+    function distanceTable(shape) {
+        const n = 240;
+        const tab = new Float32Array(n + 1);
+        let acc = 0;
+        for (let i = 1; i <= n; i++) {
+            acc += shape((i - 0.5) / n);
+            tab[i] = acc;
+        }
+        for (let i = 1; i <= n; i++) tab[i] /= acc;
+        return tab;
+    }
+    const TABLES = { arrive: distanceTable(SHAPES.arrive), travel: distanceTable(SHAPES.travel) };
+    function travelled(tab, p) {
+        const n = tab.length - 1;
+        const x = p * n;
+        const i = Math.min(n - 1, Math.floor(x));
+        return tab[i] + (tab[i + 1] - tab[i]) * (x - i);
+    }
+
+    const warp = { on: false, t: 0, run: null };
+
+    // Before the first-visit intro, wait just outside the solar system, ready to jump
+    let holding = !reduceMotion && html.classList.contains("intro-pending") &&
+        (introMode === "full" || introMode === "short");
+    if (holding) camera.position.z = RUNS[introMode === "full" ? "arrive" : "arrive-short"].z0;
+
+    function startWarp(kind) {
+        const run = RUNS[kind];
+        if (!run || reduceMotion) return 0;
+        if (warp.on && kind === "travel") return 0;   // never interrupt an arrival
+        warp.on = true;
+        warp.t = 0;
+        warp.run = run;
+        if (!run.z0) camera.position.z = 0;
+        streaks.visible = true;
+        holding = false;
+        update();
+        return run.dur * 1000;
+    }
+
+    function stepWarp(dt) {
+        const run = warp.run;
+        warp.t += dt;
+        const p = Math.min(1, warp.t / run.dur);
+        const v = SHAPES[run.shape](p);
+        const u = streakMat.uniforms;
+        u.uTravel.value = (u.uTravel.value + dt * v * run.speed) % u.uDepth.value;
+        streakMat.uniforms.uLen.value = v * run.len;
+        streakMat.uniforms.uFade.value = Math.min(1, v * 1.8);
+        camera.fov = BASE_FOV + run.fov * v;
+        if (run.z0) camera.position.z = run.z0 * (1 - travelled(TABLES[run.shape], p));
+        camera.updateProjectionMatrix();
+        if (p >= 1) {
+            warp.on = false;
+            streaks.visible = false;
+            streakMat.uniforms.uFade.value = 0;
+            camera.fov = BASE_FOV;
+            camera.position.z = 0;
+            camera.updateProjectionMatrix();
+        }
+    }
+
+    const drawSize = new THREE.Vector2();
     function resize() {
         const w = window.innerWidth;
         const h = window.innerHeight;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        renderer.getDrawingBufferSize(drawSize);
+        streakMat.uniforms.uRes.value.set(drawSize.x / 2, drawSize.y / 2);
     }
     window.addEventListener("resize", resize);
     resize();
@@ -288,13 +464,15 @@ if (mount) {
     let spin = 0;
 
     function render() {
-        const dt = Math.min(clock.getDelta(), 0.05);
+        const raw = clock.getDelta();
+        const dt = Math.min(raw, 0.05);
         if (!reduceMotion) {
             material.uniforms.uTime.value += dt;
             spin += dt * 0.012;
             sky.rotation.y = spin;
             sky.rotation.x = 0.25 + Math.sin(spin * 0.7) * 0.05;
             for (const p of spinners) p.mesh.rotation.y += dt * p.speed;
+            if (warp.on) stepWarp(Math.min(raw, 0.1));
         }
         renderer.render(scene, camera);
     }
@@ -306,7 +484,7 @@ if (mount) {
     }
 
     function update() {
-        const should = !document.hidden && !reduceMotion;
+        const should = !document.hidden && !reduceMotion && !holding;
         if (should && !running) {
             running = true;
             clock.getDelta();
@@ -317,8 +495,26 @@ if (mount) {
     }
     document.addEventListener("visibilitychange", update);
 
+    // If the intro finishes without a jump (or never asks for one), settle in place
+    function release() {
+        if (!holding) return;
+        holding = false;
+        camera.position.z = 0;
+        render();
+        update();
+    }
+    if (holding) {
+        new MutationObserver(() => {
+            if (!html.classList.contains("intro-pending")) release();
+        }).observe(html, { attributes: true, attributeFilter: ["class"] });
+        setTimeout(release, 10000);
+    }
+
     sky.rotation.x = 0.25;
     render();
     mount.classList.add("is-ready");
     update();
+
+    GJ.sky = { warp: startWarp };
+    document.dispatchEvent(new Event("gj:sky-ready"));
 }

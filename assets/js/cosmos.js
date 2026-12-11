@@ -164,6 +164,7 @@
     });
 
     build();
-    nextMeteor = performance.now() + 2500;
+    // the first one waits until the intro has finished
+    nextMeteor = performance.now() + 7000;
     start();
 })();
