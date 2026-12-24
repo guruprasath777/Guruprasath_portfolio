@@ -161,24 +161,6 @@
         }
     );
 
-    // Testimonials carousel (uses the Owl Carousel library)
-    $(".testimonials-carousel").owlCarousel({
-        autoplay: true,
-        dots: true,
-        loop: true,
-        responsive: {
-            0: {
-                items: 1,
-            },
-            768: {
-                items: 2,
-            },
-            900: {
-                items: 3,
-            },
-        },
-    });
-
     // Porfolio isotope and filter
     $(window).on("load", function() {
         var portfolioIsotope = $(".portfolio-container").isotope({
@@ -236,19 +218,3 @@
     update();
 })();
 /*Scroll to top when arrow up clicked END*/
-
-//Copy to clipboard
-function copyToClipboard(id) {
-    var copyText = document.getElementById("myAnchor" + id).title;
-    document.addEventListener('copy', function(event) {
-        event.clipboardData.setData('text/plain', copyText);
-        event.preventDefault();
-        document.removeEventListener('copy', copyToClipboard, true);
-    }, true);
-    document.execCommand('copy');
-    var x = document.getElementById("snackbar");
-    x.className = "show";
-    setTimeout(function() {
-        x.className = x.className.replace("show", "");
-    }, 3000);
-}
