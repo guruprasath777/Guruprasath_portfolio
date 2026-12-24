@@ -2885,3 +2885,153 @@ html.intro-pending .cursor {
     transform: scale(2);
     transform-origin: 50% 26%;
 }
+
+/*--------------------------------------------------------------
+# Section motion (motion.js): timeline, skill orbits, paper plane
+--------------------------------------------------------------*/
+/* The green line grows over the grey one as you read down */
+.resume .rail {
+    position: absolute;
+    left: -2px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, rgba(24, 210, 110, 0.55), var(--green));
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+    pointer-events: none;
+}
+
+.resume.has-rail .resume-item::before {
+    z-index: 1;
+    background: #0a0f0c;
+    border: 2px solid rgba(242, 245, 243, 0.35);
+    transform: scale(0.72);
+    transition: transform 0.45s var(--ease-out), background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.resume.has-rail .resume-item.is-lit::before {
+    background: var(--green);
+    border-color: var(--green);
+    transform: scale(1);
+}
+
+.resume.has-rail .resume-item h5 {
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.resume.has-rail .resume-item.is-lit h5 {
+    background-color: var(--green-soft);
+    color: #fff;
+}
+
+/* Skill orbits */
+.skills .orbits {
+    display: block;
+    width: 100%;
+    height: 330px;
+    margin: 0 0 32px;
+}
+
+.skills-content p {
+    transition: color 0.4s ease;
+}
+
+.skills-content .is-focus p {
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .skills .orbits {
+        height: 270px;
+        margin-bottom: 24px;
+    }
+}
+
+/* A light passes over a certificate on hover */
+.portfolio .portfolio-wrap .portfolio-info {
+    overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .portfolio .portfolio-wrap img {
+        transition: transform 0.7s var(--ease-out);
+    }
+    .portfolio .portfolio-wrap:hover img {
+        transform: scale(1.045);
+    }
+    .portfolio .portfolio-wrap .portfolio-links::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: -30%;
+        bottom: -30%;
+        left: 0;
+        width: 34%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transform: translateX(-160%) rotate(14deg);
+        pointer-events: none;
+    }
+    .portfolio .portfolio-wrap:hover .portfolio-links::before {
+        transform: translateX(420%) rotate(14deg);
+        transition: transform 0.9s var(--ease-out);
+    }
+}
+
+/* Message sent */
+.plane {
+    position: fixed;
+    z-index: 10000;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+}
+
+.plane svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: #0a0f0c;
+    stroke: var(--green);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+/* Phones and tablets: the certificate stays clear and its caption sits below it */
+@media (max-width: 991px) {
+    .portfolio .portfolio-wrap::before,
+    .portfolio .portfolio-wrap .portfolio-info::before,
+    .portfolio .portfolio-wrap .portfolio-info::after {
+        display: none;
+    }
+    .portfolio .portfolio-wrap .portfolio-info,
+    .portfolio .portfolio-wrap:hover .portfolio-info {
+        position: static;
+        padding: 16px 18px 12px;
+        background: none;
+        border-top: 1px solid var(--line);
+    }
+    .portfolio .portfolio-wrap .portfolio-info h4 {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+    .portfolio .portfolio-wrap .portfolio-info p {
+        font-size: 12px;
+        color: var(--ink-2);
+    }
+    .portfolio .portfolio-wrap .portfolio-links {
+        margin: 4px 0 0 -11px;
+    }
+    .portfolio .portfolio-wrap .portfolio-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+    }
+    .portfolio .portfolio-wrap .portfolio-links::before {
+        display: none;
+    }
+}

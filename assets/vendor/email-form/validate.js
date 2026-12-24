@@ -143,6 +143,7 @@ jQuery(document).ready(function($) {
                 if (res && res.success) {
                     this_form.find(".loading").slideUp();
                     this_form.find(".sent-message").slideDown();
+                    document.dispatchEvent(new CustomEvent("gj:message-sent"));
                     // keep the hidden access_key; clear only what the visitor typed
                     this_form.find("input[type=text], input[type=email], textarea").val("");
                     setTimeout(function() {
